@@ -1,0 +1,3150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velo Dialer — Enterprise Sales Platform | velodialer.com</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2300e87c'/><text x='16' y='24' text-anchor='middle' font-family='Arial Black' font-size='22' font-weight='900' fill='%23050608'>V</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060709;
+  --bg2:#080b0f;
+  --panel:#0b0e15;
+  --raised:#0f1319;
+  --card:#131820;
+  --lift:#181e2c;
+  --surf:#1c2434;
+  --edge:#22293a;
+  --ln:#1a2130;
+  --ln2:#222d40;
+  --ln3:#2a3650;
+  --g1:#00ff88;
+  --g2:#00e87c;
+  --g3:#00c468;
+  --g4:#009e55;
+  --gd:rgba(0,255,136,.08);
+  --gg:rgba(0,255,136,.18);
+  --gb:rgba(0,255,136,.04);
+  --b1:#3b82f6;
+  --b2:#2563eb;
+  --bd:rgba(59,130,246,.12);
+  --r1:#ef4444;
+  --r2:#dc2626;
+  --rd:rgba(239,68,68,.12);
+  --a1:#f59e0b;
+  --a2:#d97706;
+  --ad:rgba(245,158,11,.12);
+  --p1:#a855f7;
+  --pd:rgba(168,85,247,.12);
+  --t1:#f0f4ff;
+  --t2:#9ba8c8;
+  --t3:#546080;
+  --t4:#2e3855;
+  --t5:#1a2238;
+  --fn:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+  --r4:4px;--r6:6px;--r8:8px;--r10:10px;--r12:12px;--r14:14px;--r20:20px;
+  --sh:0 2px 8px rgba(0,0,0,.4);
+  --sh2:0 4px 20px rgba(0,0,0,.5);
+  --sh3:0 8px 40px rgba(0,0,0,.6);
+}
+html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--t1);font-family:var(--fn);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:var(--fn);cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:var(--fn);outline:none;border:none}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--ln3);border-radius:4px}
+:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+
+/* ═══ LOGIN SCREEN ══════════════════════════════════════════════════════ */
+#login-screen{
+  position:fixed;inset:0;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+}
+#login-screen::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,255,136,.06) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 30% at 80% 80%, rgba(59,130,246,.04) 0%, transparent 60%);
+}
+.login-wrap{
+  width:100%;max-width:420px;padding:0 20px;position:relative;z-index:1;
+}
+.login-brand{
+  text-align:center;margin-bottom:28px;
+}
+.login-logo{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:48px;height:48px;background:var(--g2);border-radius:12px;
+  font-size:24px;font-weight:900;color:#050608;margin-bottom:12px;
+  box-shadow:0 0 24px rgba(0,232,124,.3);
+}
+.login-brand-name{
+  font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--t1);
+  display:block;margin-bottom:2px;
+}
+.login-brand-tag{
+  font-size:11px;font-weight:500;color:var(--t3);letter-spacing:.5px;
+}
+.login-card{
+  background:var(--panel);
+  border:1px solid var(--ln2);
+  border-radius:var(--r14);
+  padding:28px;
+  box-shadow:var(--sh3),0 0 0 1px rgba(0,255,136,.04);
+}
+/* TAB SWITCHER — simple, bulletproof */
+.login-tabs{
+  display:flex;background:var(--raised);border-radius:var(--r8);
+  padding:3px;margin-bottom:24px;gap:3px;
+}
+.login-tab{
+  flex:1;padding:8px;text-align:center;border-radius:6px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  color:var(--t3);transition:all .15s ease;
+  user-select:none;-webkit-user-select:none;
+}
+.login-tab.active{
+  background:var(--lift);color:var(--t1);
+  box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+.login-tab:hover:not(.active){color:var(--t2);}
+
+/* Forms */
+.lf-group{margin-bottom:14px;}
+.lf-label{
+  display:block;font-size:10px;font-weight:600;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--t3);margin-bottom:6px;
+}
+.lf-input{
+  width:100%;padding:9px 12px;background:var(--raised);
+  border:1px solid var(--ln2);border-radius:var(--r8);
+  color:var(--t1);font-size:13px;
+  transition:border-color .15s;
+}
+.lf-input:focus{border-color:var(--g3);}
+.lf-input::placeholder{color:var(--t4);}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-login{
+  width:100%;padding:11px;background:var(--g2);border-radius:var(--r8);
+  font-size:13px;font-weight:700;color:#050608;letter-spacing:.3px;
+  transition:all .15s;margin-top:4px;
+}
+.btn-login:hover{background:var(--g1);box-shadow:0 0 20px rgba(0,255,136,.3);}
+.login-err{
+  background:var(--rd);border:1px solid var(--r1);border-radius:var(--r6);
+  padding:8px 10px;font-size:12px;color:var(--r1);margin-bottom:14px;
+  display:none;
+}
+.login-team{margin-top:20px;padding-top:18px;border-top:1px solid var(--ln);}
+.login-team-label{
+  font-size:10px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--t4);margin-bottom:10px;
+}
+#login-team-list{display:flex;flex-wrap:wrap;gap:8px;}
+.team-chip{
+  display:flex;align-items:center;gap:7px;padding:6px 10px;
+  background:var(--raised);border:1px solid var(--ln);
+  border-radius:20px;cursor:pointer;transition:all .15s;font-size:12px;
+}
+.team-chip:hover{border-color:var(--g3);background:var(--lift);}
+.tc-av{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;flex-shrink:0;
+}
+
+/* ═══ APP SHELL ══════════════════════════════════════════════════════════ */
+#app{display:none;flex-direction:column;height:100vh;overflow:hidden;}
+
+/* TOPBAR */
+.topbar{
+  height:50px;min-height:50px;
+  background:var(--panel);border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;padding:0 16px;gap:12px;
+  flex-shrink:0;z-index:100;
+}
+.tb-brand{
+  display:flex;align-items:center;gap:8px;
+  font-size:15px;font-weight:800;letter-spacing:-.3px;color:var(--t1);
+  margin-right:4px;flex-shrink:0;
+}
+.tb-logo{
+  width:28px;height:28px;background:var(--g2);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;color:#050608;
+}
+.tb-nav{display:flex;align-items:center;gap:2px;flex:1;}
+.tb-btn{
+  display:flex;align-items:center;gap:6px;padding:5px 11px;
+  border-radius:var(--r6);font-size:12px;font-weight:600;color:var(--t3);
+  background:transparent;border:none;cursor:pointer;transition:all .12s;
+  white-space:nowrap;
+}
+.tb-btn:hover{background:var(--raised);color:var(--t2);}
+.tb-btn.active{background:var(--lift);color:var(--t1);}
+.tb-btn .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--g2);
+  display:none;flex-shrink:0;
+}
+.tb-btn.active .dot{display:block;}
+.tb-sep{width:1px;height:24px;background:var(--ln);margin:0 6px;flex-shrink:0;}
+.tb-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;}
+.tb-stat{
+  display:flex;flex-direction:column;align-items:center;
+  min-width:44px;cursor:default;
+}
+.tb-stat-n{font-size:14px;font-weight:700;color:var(--g2);line-height:1;}
+.tb-stat-l{font-size:9px;font-weight:500;color:var(--t4);letter-spacing:.5px;text-transform:uppercase;margin-top:1px;}
+.tb-conn{
+  display:flex;align-items:center;gap:5px;padding:4px 9px;
+  background:var(--raised);border:1px solid var(--ln);border-radius:20px;
+  font-size:11px;font-weight:500;color:var(--t3);
+}
+.conn-dot{width:6px;height:6px;border-radius:50%;background:var(--g2);flex-shrink:0;}
+.tb-user{
+  display:flex;align-items:center;gap:8px;padding:4px 10px;
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);
+  cursor:pointer;transition:all .12s;
+}
+.tb-user:hover{border-color:var(--ln2);}
+.u-av{
+  width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+}
+.u-name{font-size:12px;font-weight:600;color:var(--t1);}
+.u-role{font-size:10px;color:var(--t4);}
+
+/* ═══ PAGES ══════════════════════════════════════════════════════════ */
+.pages{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.page{display:none;flex:1;overflow:hidden;}
+.page.active{display:flex;}
+
+/* ═══ DIALER PAGE ══════════════════════════════════════════════════════ */
+.dialer-page{display:flex!important;overflow:hidden;}
+
+/* LEFT QUEUE */
+.qpanel{
+  width:280px;min-width:280px;background:var(--panel);
+  border-right:1px solid var(--ln);display:flex;flex-direction:column;overflow:hidden;
+}
+.qp-hdr{
+  padding:12px 14px 10px;border-bottom:1px solid var(--ln);flex-shrink:0;
+}
+.qp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.qp-title{font-size:12px;font-weight:700;color:var(--t2);letter-spacing:.5px;text-transform:uppercase;}
+.qp-acts{display:flex;gap:6px;}
+.qp-act{
+  width:26px;height:26px;border-radius:var(--r6);
+  background:var(--raised);border:1px solid var(--ln);
+  font-size:13px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .12s;color:var(--t3);
+}
+.qp-act:hover{background:var(--lift);color:var(--t1);}
+.qp-search{
+  width:100%;padding:7px 10px;background:var(--raised);
+  border:1px solid var(--ln);border-radius:var(--r8);
+  color:var(--t1);font-size:12px;margin-bottom:8px;
+}
+.qp-search::placeholder{color:var(--t4);}
+.qp-search:focus{border-color:var(--ln3);}
+.qp-progress{margin-bottom:10px;}
+.qp-prog-bar{
+  height:4px;background:var(--raised);border-radius:4px;overflow:hidden;margin-bottom:5px;
+}
+.qp-prog-fill{height:100%;background:linear-gradient(90deg,var(--g3),var(--g1));border-radius:4px;transition:width .5s;}
+.qp-prog-txt{display:flex;justify-content:space-between;font-size:10px;color:var(--t4);}
+.qp-tabs{display:flex;gap:4px;margin-bottom:6px;}
+.qt{
+  flex:1;padding:5px 0;text-align:center;border-radius:var(--r6);
+  font-size:10px;font-weight:600;cursor:pointer;color:var(--t4);
+  background:transparent;border:none;transition:all .12s;letter-spacing:.3px;
+}
+.qt.on{background:var(--lift);color:var(--t1);}
+.qlist{flex:1;overflow-y:auto;padding:8px;}
+.qcard{
+  padding:10px 12px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:var(--r8);margin-bottom:6px;cursor:pointer;transition:all .12s;
+}
+.qcard:hover{border-color:var(--ln3);background:var(--lift);}
+.qcard.selected{border-color:var(--g3);background:var(--gd);}
+.qcard-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.qc-av{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+}
+.qc-info{flex:1;min-width:0;}
+.qc-name{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qc-co{font-size:10px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qc-badge{
+  font-size:9px;font-weight:600;padding:2px 6px;border-radius:10px;flex-shrink:0;
+}
+.badge-pending{background:var(--ad);color:var(--a1);}
+.badge-done{background:var(--gd);color:var(--g2);}
+.badge-na{background:var(--rd);color:var(--r1);}
+.badge-vm{background:var(--bd);color:var(--b1);}
+.badge-cb{background:var(--pd);color:var(--p1);}
+.qc-phone{font-size:11px;color:var(--t3);font-family:var(--mono);}
+.qc-score{
+  font-size:9px;font-weight:700;padding:2px 6px;border-radius:10px;
+  background:var(--raised);color:var(--t3);margin-left:auto;
+}
+.ad-bar{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  border-top:1px solid var(--ln);background:var(--bg2);flex-shrink:0;
+}
+.ad-label{font-size:10px;font-weight:600;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;flex:1;}
+.ad-countdown{font-size:14px;font-weight:700;color:var(--g2);font-family:var(--mono);}
+.ad-toggle{
+  width:36px;height:20px;border-radius:20px;background:var(--raised);
+  border:1px solid var(--ln2);cursor:pointer;transition:all .2s;position:relative;flex-shrink:0;
+}
+.ad-toggle.on{background:var(--g3);border-color:var(--g3);}
+.ad-toggle::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:14px;height:14px;border-radius:50%;background:var(--t4);transition:all .2s;
+}
+.ad-toggle.on::after{left:18px;background:#050608;}
+
+/* CENTER DIALER */
+.cpanel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.cp-hdr{
+  padding:12px 16px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.cp-cid{
+  flex:1;display:flex;align-items:center;gap:8px;padding:6px 10px;
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);
+}
+.cid-label{font-size:10px;color:var(--t4);white-space:nowrap;}
+.cid-num{font-size:12px;font-weight:600;font-family:var(--mono);color:var(--g2);cursor:pointer;}
+.cid-num:hover{color:var(--g1);}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 14px;border-radius:var(--r8);font-size:12px;font-weight:600;
+  cursor:pointer;border:none;transition:all .12s;white-space:nowrap;flex-shrink:0;
+}
+.btn-g{background:var(--g2);color:#050608;}
+.btn-g:hover{background:var(--g1);box-shadow:0 0 16px rgba(0,255,136,.25);}
+.btn-r{background:var(--rd);color:var(--r1);border:1px solid var(--r2);}
+.btn-r:hover{background:var(--r2);color:#fff;}
+.btn-b{background:var(--bd);color:var(--b1);border:1px solid var(--b2);}
+.btn-b:hover{background:var(--b2);color:#fff;}
+.btn-ghost{background:var(--raised);color:var(--t2);border:1px solid var(--ln);}
+.btn-ghost:hover{background:var(--lift);border-color:var(--ln3);}
+.btn-sm{padding:5px 10px;font-size:11px;}
+.btn-icon{
+  width:32px;height:32px;border-radius:var(--r6);padding:0;
+  background:var(--raised);border:1px solid var(--ln);color:var(--t3);font-size:15px;
+}
+.btn-icon:hover{background:var(--lift);color:var(--t1);border-color:var(--ln3);}
+.btn-icon.on{background:var(--gd);border-color:var(--g3);color:var(--g2);}
+.btn-icon.danger{background:var(--rd);border-color:var(--r2);color:var(--r1);}
+
+/* Empty dialer state */
+.empty-d{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:40px;text-align:center;
+}
+.ed-ring{
+  width:80px;height:80px;border-radius:50%;
+  border:2px solid var(--ln2);display:flex;align-items:center;
+  justify-content:center;font-size:28px;margin-bottom:16px;
+  background:var(--raised);box-shadow:0 0 40px rgba(0,255,136,.06);
+}
+.ed-h{font-size:15px;font-weight:700;color:var(--t2);margin-bottom:6px;}
+.ed-s{font-size:12px;color:var(--t4);max-width:260px;line-height:1.6;margin-bottom:18px;}
+.ed-acts{display:flex;gap:8px;}
+
+/* Active call card */
+.active-call{flex:1;display:flex;flex-direction:column;padding:20px;}
+.call-contact{
+  background:var(--raised);border:1px solid var(--ln2);
+  border-radius:var(--r12);padding:20px;margin-bottom:16px;
+}
+.cc-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;}
+.cc-avatar{
+  width:50px;height:50px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;
+}
+.cc-details{flex:1;}
+.cc-name{font-size:18px;font-weight:700;color:var(--t1);margin-bottom:2px;}
+.cc-co{font-size:12px;color:var(--t3);margin-bottom:8px;}
+.cc-phone{
+  font-size:16px;font-weight:600;font-family:var(--mono);color:var(--g2);
+  display:flex;align-items:center;gap:8px;
+}
+.cc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.cc-tag{
+  font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;
+}
+.call-status-bar{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+}
+.call-status-pill{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;
+  border-radius:20px;font-size:12px;font-weight:600;
+}
+.pill-ringing{background:var(--ad);color:var(--a1);}
+.pill-connected{background:var(--gd);color:var(--g2);}
+.pill-ended{background:var(--bd);color:var(--b1);}
+.pill-dot{width:7px;height:7px;border-radius:50%;}
+.pill-ringing .pill-dot{background:var(--a1);animation:blink 1s infinite;}
+.pill-connected .pill-dot{background:var(--g2);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.call-timer{font-size:22px;font-weight:700;font-family:var(--mono);color:var(--t1);}
+.call-controls{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+}
+.ctrl-btn{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  width:70px;padding:12px 8px;border-radius:var(--r10);
+  background:var(--raised);border:1px solid var(--ln);cursor:pointer;
+  transition:all .12s;
+}
+.ctrl-btn:hover{background:var(--lift);border-color:var(--ln3);}
+.ctrl-btn.on{background:var(--gd);border-color:var(--g3);}
+.ctrl-btn.danger{background:var(--rd);border-color:var(--r2);}
+.ctrl-ico{font-size:18px;}
+.ctrl-lbl{font-size:9px;font-weight:600;color:var(--t3);letter-spacing:.3px;text-transform:uppercase;}
+.ctrl-btn.on .ctrl-lbl{color:var(--g2);}
+.ctrl-btn.danger .ctrl-lbl{color:var(--r1);}
+.call-dispo{margin-top:auto;}
+.dispo-label{font-size:10px;font-weight:600;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;}
+.dispo-btns{display:flex;flex-wrap:wrap;gap:6px;}
+.dispo-btn{
+  padding:6px 12px;border-radius:20px;font-size:11px;font-weight:600;
+  cursor:pointer;background:var(--raised);border:1px solid var(--ln);
+  color:var(--t3);transition:all .12s;
+}
+.dispo-btn:hover{border-color:var(--ln3);color:var(--t1);}
+.dispo-btn.sel{background:var(--gd);border-color:var(--g3);color:var(--g2);}
+.call-big-btns{display:flex;gap:8px;justify-content:center;margin-top:16px;}
+.big-btn{
+  flex:1;max-width:140px;padding:14px;border-radius:var(--r10);
+  font-size:13px;font-weight:700;cursor:pointer;border:none;
+  display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s;
+}
+.big-btn.call{background:linear-gradient(135deg,var(--g2),var(--g3));color:#050608;}
+.big-btn.call:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(0,255,136,.35);}
+.big-btn.hang{background:linear-gradient(135deg,var(--r1),var(--r2));color:#fff;}
+.big-btn.hang:hover{transform:translateY(-1px);box-shadow:0 0 24px rgba(239,68,68,.35);}
+.big-btn.next{background:var(--bd);color:var(--b1);border:1px solid var(--b1);}
+.big-btn.next:hover{background:var(--b2);color:#fff;}
+
+/* RIGHT PANEL */
+.rpanel{
+  width:300px;min-width:300px;background:var(--panel);
+  border-left:1px solid var(--ln);display:flex;flex-direction:column;overflow:hidden;
+}
+.rp-tabs{
+  display:flex;border-bottom:1px solid var(--ln);flex-shrink:0;
+}
+.rpt{
+  flex:1;padding:10px 4px;text-align:center;border-radius:0;
+  font-size:10px;font-weight:600;cursor:pointer;color:var(--t4);
+  background:transparent;border:none;border-bottom:2px solid transparent;
+  transition:all .12s;letter-spacing:.3px;text-transform:uppercase;
+}
+.rpt.on{color:var(--g2);border-bottom-color:var(--g2);}
+.rpt:hover:not(.on){color:var(--t2);}
+.rp-body{flex:1;overflow-y:auto;padding:14px;}
+.rp-pane{display:none;}
+.rp-pane.on{display:block;}
+
+/* Notes */
+.note-ta{
+  width:100%;min-height:140px;background:var(--raised);
+  border:1px solid var(--ln);border-radius:var(--r8);
+  color:var(--t1);font-size:12px;padding:10px;resize:vertical;
+  line-height:1.6;
+}
+.note-ta:focus{border-color:var(--ln3);}
+.note-ta::placeholder{color:var(--t4);}
+.note-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.note-ins{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;}
+.ins-tag{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  background:var(--raised);border:1px solid var(--ln);color:var(--t3);
+  cursor:pointer;transition:all .12s;
+}
+.ins-tag:hover{background:var(--lift);color:var(--t1);}
+
+/* Detail pane */
+.detail-field{
+  margin-bottom:12px;
+}
+.df-label{font-size:10px;font-weight:600;color:var(--t4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;}
+.df-val{
+  width:100%;padding:7px 10px;background:var(--raised);
+  border:1px solid var(--ln);border-radius:var(--r6);
+  color:var(--t1);font-size:12px;
+}
+.df-val:focus{border-color:var(--g3);}
+
+/* History pane */
+.h-entry{
+  padding:10px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:var(--r8);margin-bottom:6px;
+}
+.he-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.he-name{font-size:12px;font-weight:600;color:var(--t1);}
+.he-time{font-size:10px;color:var(--t4);}
+.he-outcome{font-size:10px;font-weight:600;color:var(--t3);}
+.he-note{font-size:11px;color:var(--t3);margin-top:4px;line-height:1.5;}
+
+/* AI Pane */
+.ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.ai-act{
+  padding:6px 10px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:var(--r6);font-size:11px;font-weight:500;color:var(--t3);
+  cursor:pointer;transition:all .12s;
+}
+.ai-act:hover{background:var(--lift);color:var(--t1);border-color:var(--g3);}
+.ai-output{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);
+  padding:12px;min-height:80px;font-size:12px;color:var(--t2);line-height:1.7;
+  white-space:pre-wrap;
+}
+.ai-key-section{margin-top:12px;}
+.ai-key-label{font-size:10px;color:var(--t4);margin-bottom:6px;}
+
+/* ═══ LEADS PAGE ══════════════════════════════════════════════════════ */
+.leads-page{flex-direction:column!important;}
+.leads-toolbar{
+  padding:12px 16px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+  background:var(--panel);
+}
+.tbar-search{
+  padding:7px 10px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:var(--r8);color:var(--t1);font-size:12px;width:220px;
+}
+.tbar-search::placeholder{color:var(--t4);}
+.tbar-select{
+  padding:7px 10px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:var(--r8);color:var(--t1);font-size:12px;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+}
+.leads-table-wrap{flex:1;overflow:auto;padding:16px;}
+table.leads-table{
+  width:100%;border-collapse:collapse;
+}
+.leads-table th{
+  padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--t4);text-align:left;
+  border-bottom:1px solid var(--ln);background:var(--panel);
+  position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap;
+}
+.leads-table th:hover{color:var(--t2);}
+.leads-table td{
+  padding:10px 12px;font-size:12px;color:var(--t2);
+  border-bottom:1px solid var(--ln);white-space:nowrap;
+}
+.leads-table tr:hover td{background:var(--raised);}
+.leads-table tr.checked td{background:var(--gd);}
+
+/* ═══ CAMPAIGNS PAGE ═══════════════════════════════════════════════════ */
+.camps-page{flex-direction:column!important;}
+.camps-toolbar{
+  padding:12px 16px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;gap:8px;flex-shrink:0;background:var(--panel);
+}
+.camps-grid-wrap{flex:1;overflow:auto;padding:16px;}
+.camps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.camp-card{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r10);
+  padding:16px;cursor:pointer;transition:all .15s;
+}
+.camp-card:hover{border-color:var(--ln3);background:var(--lift);}
+.camp-card.active{border-color:var(--g3);background:var(--gd);}
+.cc-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;}
+.cc-name{font-size:14px;font-weight:700;color:var(--t1);}
+.cc-status{
+  font-size:10px;font-weight:600;padding:3px 8px;border-radius:10px;
+}
+.cc-prog{height:4px;background:var(--raised);border-radius:4px;overflow:hidden;margin-bottom:8px;}
+.cc-prog-fill{height:100%;background:linear-gradient(90deg,var(--g3),var(--g1));border-radius:4px;}
+.cc-stats{display:flex;gap:12px;}
+.cc-stat-item{text-align:center;}
+.cc-stat-n{font-size:16px;font-weight:700;color:var(--t1);}
+.cc-stat-l{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.5px;}
+
+/* ═══ TEAM PAGE ═══════════════════════════════════════════════════════ */
+.team-page{flex-direction:column!important;}
+.team-toolbar{
+  padding:12px 16px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;gap:8px;flex-shrink:0;background:var(--panel);
+}
+.team-grid-wrap{flex:1;overflow:auto;padding:16px;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.rep-card{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r10);padding:16px;
+}
+.rc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.rc-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;
+}
+.rc-name{font-size:13px;font-weight:700;color:var(--t1);}
+.rc-role{font-size:11px;color:var(--t3);}
+.rc-status{
+  margin-left:auto;font-size:9px;font-weight:600;
+  padding:3px 7px;border-radius:10px;
+}
+.rc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;}
+.rc-stat{text-align:center;padding:6px;background:var(--panel);border-radius:var(--r6);}
+.rc-stat-n{font-size:14px;font-weight:700;color:var(--t1);}
+.rc-stat-l{font-size:9px;color:var(--t4);text-transform:uppercase;letter-spacing:.3px;}
+.rc-acts{display:flex;gap:6px;}
+
+/* ═══ ANALYTICS ═══════════════════════════════════════════════════════ */
+.analytics-page{flex-direction:column!important;}
+.an-toolbar{
+  padding:12px 16px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;gap:8px;flex-shrink:0;background:var(--panel);
+}
+.an-body{flex:1;overflow:auto;padding:16px;}
+.an-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.an-stat{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r10);padding:16px;
+}
+.an-stat-n{font-size:26px;font-weight:800;color:var(--t1);line-height:1;}
+.an-stat-l{font-size:11px;color:var(--t3);margin-top:4px;}
+.an-stat-d{font-size:10px;font-weight:600;color:var(--g2);margin-top:6px;}
+.chart-area{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r10);
+  padding:16px;margin-bottom:12px;
+}
+.chart-title{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:12px;}
+canvas{max-width:100%;}
+
+/* ═══ SETTINGS ═══════════════════════════════════════════════════════ */
+.settings-page{overflow:hidden!important;}
+.st-nav{
+  width:200px;min-width:200px;background:var(--panel);
+  border-right:1px solid var(--ln);overflow-y:auto;padding:12px 8px;
+}
+.st-nav-item{
+  display:flex;align-items:center;gap:8px;padding:9px 12px;
+  border-radius:var(--r8);font-size:12px;font-weight:500;color:var(--t3);
+  cursor:pointer;transition:all .12s;margin-bottom:2px;
+}
+.st-nav-item:hover{background:var(--raised);color:var(--t2);}
+.st-nav-item.active{background:var(--lift);color:var(--t1);}
+.st-panel{flex:1;overflow-y:auto;padding:24px;}
+.st-section{
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r12);
+  padding:20px;margin-bottom:16px;
+}
+.st-section-title{
+  font-size:14px;font-weight:700;color:var(--t1);margin-bottom:4px;
+}
+.st-section-desc{font-size:11px;color:var(--t4);margin-bottom:16px;line-height:1.6;}
+.fg{margin-bottom:12px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.fl{
+  display:block;font-size:10px;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;color:var(--t4);margin-bottom:5px;
+}
+.fi{
+  width:100%;padding:8px 10px;background:var(--bg);
+  border:1px solid var(--ln2);border-radius:var(--r8);
+  color:var(--t1);font-size:12px;transition:border-color .12s;
+}
+.fi:focus{border-color:var(--g3);}
+.fi::placeholder{color:var(--t4);}
+.fs{
+  width:100%;padding:8px 10px;background:var(--bg);
+  border:1px solid var(--ln2);border-radius:var(--r8);
+  color:var(--t1);font-size:12px;appearance:none;-webkit-appearance:none;cursor:pointer;
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--bg);border:1px solid var(--ln2);border-radius:var(--r8);min-height:36px;}
+.cid-chip{
+  display:flex;align-items:center;gap:5px;padding:4px 8px;
+  background:var(--gd);border:1px solid var(--g3);border-radius:10px;
+  font-size:11px;font-weight:500;color:var(--g2);font-family:var(--mono);
+}
+.cid-chip-x{font-size:13px;cursor:pointer;color:var(--g3);line-height:1;}
+.cid-chip-x:hover{color:var(--r1);}
+.twilio-note{
+  background:var(--bd);border:1px solid var(--b1);border-radius:var(--r8);
+  padding:10px 12px;font-size:11px;color:var(--b1);line-height:1.7;margin-bottom:14px;
+}
+.ai-note{
+  background:var(--pd);border:1px solid var(--p1);border-radius:var(--r8);
+  padding:10px 12px;font-size:11px;color:var(--p1);line-height:1.7;margin-bottom:14px;
+}
+
+/* ═══ MODALS ═══════════════════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  display:none;align-items:center;justify-content:center;z-index:9000;
+  backdrop-filter:blur(4px);padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--panel);border:1px solid var(--ln2);
+  border-radius:var(--r14);width:100%;max-height:90vh;
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:var(--sh3);
+  animation:modal-in .15s ease-out;
+}
+@keyframes modal-in{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:none;}}
+.m-sm{max-width:360px;}
+.m-md{max-width:480px;}
+.m-lg{max-width:640px;}
+.m-xl{max-width:800px;}
+.m-hdr{
+  padding:16px 20px;border-bottom:1px solid var(--ln);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.m-title{font-size:14px;font-weight:700;color:var(--t1);}
+.m-x{
+  width:28px;height:28px;border-radius:var(--r6);
+  background:var(--raised);border:1px solid var(--ln);
+  color:var(--t3);font-size:15px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .12s;
+}
+.m-x:hover{background:var(--rd);color:var(--r1);border-color:var(--r2);}
+.m-body{padding:20px;overflow-y:auto;flex:1;}
+.m-footer{
+  padding:14px 20px;border-top:1px solid var(--ln);
+  display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;
+}
+
+/* Dialpad */
+.dp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.dp-key{
+  padding:14px;border-radius:var(--r8);background:var(--raised);
+  border:1px solid var(--ln);text-align:center;cursor:pointer;
+  transition:all .12s;
+}
+.dp-key:hover{background:var(--lift);border-color:var(--ln3);}
+.dp-key:active{background:var(--gd);border-color:var(--g3);}
+.dk-n{font-size:18px;font-weight:700;color:var(--t1);}
+.dk-l{font-size:9px;color:var(--t4);letter-spacing:1.5px;}
+.dp-display{
+  width:100%;text-align:center;padding:10px;font-size:20px;
+  font-family:var(--mono);font-weight:600;color:var(--t1);
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);
+  margin-bottom:12px;letter-spacing:2px;
+}
+
+/* VM / Transfer rows */
+.vm-option{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);
+  margin-bottom:8px;cursor:pointer;transition:all .12s;
+}
+.vm-option:hover,.vm-option.sel{border-color:var(--g3);background:var(--gd);}
+.xfer-mode{
+  display:flex;gap:8px;margin-bottom:16px;
+}
+.xfer-btn{
+  flex:1;padding:8px;border-radius:var(--r8);background:var(--raised);
+  border:1px solid var(--ln);text-align:center;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--t3);transition:all .12s;
+}
+.xfer-btn.sel{background:var(--gd);border-color:var(--g3);color:var(--g2);}
+
+/* SMS character count */
+.sms-count{font-size:10px;color:var(--t4);text-align:right;margin-top:4px;}
+.template-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.tpl{
+  padding:5px 9px;background:var(--raised);border:1px solid var(--ln);
+  border-radius:10px;font-size:10px;font-weight:500;color:var(--t3);
+  cursor:pointer;transition:all .12s;
+}
+.tpl:hover{background:var(--lift);color:var(--t1);border-color:var(--ln3);}
+
+/* Toast */
+#toast-area{position:fixed;bottom:20px;right:20px;z-index:10000;display:flex;flex-direction:column-reverse;gap:8px;pointer-events:none;}
+.toast{
+  padding:10px 16px;border-radius:var(--r8);font-size:12px;font-weight:600;
+  max-width:300px;pointer-events:auto;animation:toast-in .2s ease-out;
+  box-shadow:var(--sh2);
+}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.toast-ok{background:#1a2d1a;border:1px solid var(--g3);color:var(--g2);}
+.toast-er{background:#2d1a1a;border:1px solid var(--r2);color:var(--r1);}
+.toast-info{background:var(--raised);border:1px solid var(--ln2);color:var(--t2);}
+
+/* Coach bar */
+#coach-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:5000;
+  background:rgba(0,100,60,.95);border-top:1px solid var(--g3);
+  padding:10px 16px;display:none;align-items:center;gap:12px;
+  backdrop-filter:blur(4px);
+}
+#coach-bar.on{display:flex;}
+#coach-msg{font-size:12px;font-weight:600;color:var(--g2);flex:1;}
+
+/* Scrollbar thin */
+.qlist::-webkit-scrollbar,.rp-body::-webkit-scrollbar,.leads-table-wrap::-webkit-scrollbar,
+.camps-grid-wrap::-webkit-scrollbar,.team-grid-wrap::-webkit-scrollbar,
+.an-body::-webkit-scrollbar,.st-panel::-webkit-scrollbar{width:3px;}
+
+/* Empty states */
+.ep{text-align:center;padding:40px 20px;color:var(--t4);}
+.ep-i{font-size:32px;margin-bottom:8px;}
+.ep-h{font-size:13px;font-weight:600;color:var(--t3);margin-bottom:4px;}
+.ep-s{font-size:11px;line-height:1.6;}
+
+/* Misc */
+.sep{height:1px;background:var(--ln);margin:10px 0;}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:4px;font-size:10px;font-weight:600;}
+.green{background:var(--gd);color:var(--g2);}
+.red{background:var(--rd);color:var(--r1);}
+.blue{background:var(--bd);color:var(--b1);}
+.amber{background:var(--ad);color:var(--a1);}
+.purple{background:var(--pd);color:var(--p1);}
+</style>
+
+</head>
+<body>
+
+<!-- ═══ TOAST ═══════════════════════════════════════════════════════════ -->
+<div id="toast-area"></div>
+
+<!-- ═══ COACH BAR ════════════════════════════════════════════════════════ -->
+<div id="coach-bar">
+  <span id="coach-msg">Whispering to rep...</span>
+  <button class="btn btn-ghost btn-sm" onclick="endCoach()">End Coaching</button>
+</div>
+
+<!-- ═══ LOGIN SCREEN ══════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="login-logo">V</div>
+      <span class="login-brand-name">Velo Dialer</span>
+      <span class="login-brand-tag">Enterprise Sales Platform · velodialer.com</span>
+    </div>
+    <div class="login-card">
+      <!-- TAB SWITCHER — simple buttons, no onclick conflicts -->
+      <div class="login-tabs" id="login-tabs">
+        <div class="login-tab active" id="ltab-signin" onclick="switchTab('signin')">Sign In</div>
+        <div class="login-tab" id="ltab-setup" onclick="switchTab('setup')">First-Time Setup</div>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <div id="form-signin">
+        <div id="signin-err" class="login-err"></div>
+        <div class="lf-group">
+          <label class="lf-label">Username</label>
+          <input class="lf-input" id="si-user" type="text" placeholder="your_username" autocomplete="username" onkeydown="if(event.key==='Enter')doSignin()">
+        </div>
+        <div class="lf-group">
+          <label class="lf-label">Password</label>
+          <input class="lf-input" id="si-pass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doSignin()">
+        </div>
+        <button class="btn-login" onclick="doSignin()">Sign In →</button>
+        <div id="login-team-sect" style="display:none">
+          <div class="login-team">
+            <div class="login-team-label">Quick Login</div>
+            <div id="login-team-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETUP FORM -->
+      <div id="form-setup" style="display:none">
+        <div id="setup-err" class="login-err"></div>
+        <div style="background:var(--gd);border:1px solid var(--g3);border-radius:var(--r8);padding:10px 12px;font-size:11px;color:var(--g2);line-height:1.6;margin-bottom:16px;">
+          ✅ Create your admin account to get started. You'll configure Twilio numbers in Settings after login.
+        </div>
+        <div class="lf-row">
+          <div class="lf-group">
+            <label class="lf-label">Full Name</label>
+            <input class="lf-input" id="su-name" type="text" placeholder="Alex Johnson" autocomplete="name">
+          </div>
+          <div class="lf-group">
+            <label class="lf-label">Username</label>
+            <input class="lf-input" id="su-user" type="text" placeholder="alexj" autocomplete="off">
+          </div>
+        </div>
+        <div class="lf-row">
+          <div class="lf-group">
+            <label class="lf-label">Password</label>
+            <input class="lf-input" id="su-pass" type="password" placeholder="Min 6 chars" autocomplete="new-password">
+          </div>
+          <div class="lf-group">
+            <label class="lf-label">Confirm Password</label>
+            <input class="lf-input" id="su-conf" type="password" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="lf-group">
+          <label class="lf-label">Company / Team Name (optional)</label>
+          <input class="lf-input" id="su-company" type="text" placeholder="Acme Sales Team">
+        </div>
+        <button class="btn-login" onclick="doSetup()">Create Account &amp; Launch →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP ═══════════════════════════════════════════════════════════════ -->
+<div id="app">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-brand">
+      <div class="tb-logo">V</div>
+      Velo
+    </div>
+    <div class="tb-nav">
+      <button class="tb-btn active" id="nav-dialer" onclick="showPage('dialer',this)">
+        <span class="dot"></span>⚡ Dialer
+      </button>
+      <button class="tb-btn" id="nav-leads" onclick="showPage('leads',this)">
+        👥 Leads
+      </button>
+      <button class="tb-btn" id="nav-campaigns" onclick="showPage('campaigns',this)">
+        📋 Campaigns
+      </button>
+      <button class="tb-btn" id="nav-team" onclick="showPage('team',this)">
+        🏢 Team
+      </button>
+      <button class="tb-btn" id="nav-analytics" onclick="showPage('analytics',this)">
+        📊 Analytics
+      </button>
+      <button class="tb-btn" id="nav-settings" onclick="showPage('settings',this)">
+        ⚙️ Settings
+      </button>
+    </div>
+    <div class="tb-right">
+      <div class="tb-stat">
+        <div class="tb-stat-n" id="stat-calls">0</div>
+        <div class="tb-stat-l">Calls</div>
+      </div>
+      <div class="tb-stat">
+        <div class="tb-stat-n" id="stat-conn">0</div>
+        <div class="tb-stat-l">Conn</div>
+      </div>
+      <div class="tb-stat">
+        <div class="tb-stat-n" id="stat-rate">0%</div>
+        <div class="tb-stat-l">Rate</div>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-conn">
+        <div class="conn-dot" id="conn-dot"></div>
+        <span id="conn-txt">Ready</span>
+      </div>
+      <div class="tb-user" onclick="openM('m-account')">
+        <div class="u-av" id="u-av">??</div>
+        <div>
+          <div class="u-name" id="u-name">Loading...</div>
+          <div class="u-role" id="u-role">Rep</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div class="pages">
+
+    <!-- ═══ DIALER PAGE ═══════════════════════════════════════════════════ -->
+    <div class="page dialer-page active" id="page-dialer">
+
+      <!-- LEFT: QUEUE -->
+      <div class="qpanel">
+        <div class="qp-hdr">
+          <div class="qp-top">
+            <div class="qp-title">Call Queue</div>
+            <div class="qp-acts">
+              <div class="qp-act" title="Import Leads" onclick="openM('m-import')">↑</div>
+              <div class="qp-act" title="Add Contact" onclick="openM('m-add')">+</div>
+              <div class="qp-act" title="Filter" onclick="openM('m-filter')">⊞</div>
+            </div>
+          </div>
+          <input class="qp-search" id="q-search" type="text" placeholder="🔍 Search contacts..." oninput="renderQ()">
+          <div class="qp-progress">
+            <div class="qp-prog-bar"><div class="qp-prog-fill" id="q-fill" style="width:0%"></div></div>
+            <div class="qp-prog-txt">
+              <span id="q-pct">0% complete</span>
+              <span id="q-counts">0 / 0</span>
+            </div>
+          </div>
+          <div class="qp-tabs">
+            <button class="qt on" id="qt-all" onclick="switchQTab('all',this)">ALL</button>
+            <button class="qt" id="qt-pend" onclick="switchQTab('pending',this)">PENDING</button>
+            <button class="qt" id="qt-done" onclick="switchQTab('done',this)">DONE</button>
+            <button class="qt" id="qt-cb" onclick="switchQTab('callback',this)">CB</button>
+          </div>
+        </div>
+        <div class="qlist" id="cc-list"></div>
+        <div class="ad-bar">
+          <div class="ad-label">Power Dial</div>
+          <span class="ad-countdown" id="ad-count" style="display:none">5</span>
+          <div class="ad-toggle" id="ad-toggle" onclick="toggleAD()"></div>
+        </div>
+      </div>
+
+      <!-- CENTER: DIALER -->
+      <div class="cpanel">
+        <div class="cp-hdr">
+          <div class="cp-cid">
+            <span class="cid-label">Caller ID:</span>
+            <span class="cid-num" id="cid-display" onclick="openM('m-cid')">No number set</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openM('m-dp')">⌨️ Dialpad</button>
+          <button class="btn btn-ghost btn-sm" onclick="openM('m-barge')">👁 Monitor</button>
+        </div>
+
+        <!-- Empty state -->
+        <div class="empty-d" id="state-empty">
+          <div class="ed-ring">📞</div>
+          <div class="ed-h">READY TO DIAL</div>
+          <div class="ed-s">Import your lead list or add contacts. Enable Power Dial to auto-advance.</div>
+          <div class="ed-acts">
+            <button class="btn btn-g" onclick="openM('m-import')">↑ Import Leads</button>
+            <button class="btn btn-ghost" onclick="openM('m-add')">+ Add Contact</button>
+          </div>
+        </div>
+
+        <!-- Active call view -->
+        <div class="active-call" id="state-call" style="display:none">
+          <div class="call-contact">
+            <div class="cc-top">
+              <div class="cc-avatar" id="cc-avatar">?</div>
+              <div class="cc-details">
+                <div class="cc-name" id="cc-name">Select a contact</div>
+                <div class="cc-co" id="cc-co">—</div>
+                <div class="cc-phone" id="cc-phone">—</div>
+              </div>
+              <div>
+                <div class="call-status-pill pill-ringing" id="call-pill" style="display:none">
+                  <div class="pill-dot"></div>
+                  <span id="pill-txt">Ringing</span>
+                </div>
+              </div>
+            </div>
+            <div class="call-status-bar">
+              <div class="call-timer" id="call-timer">00:00</div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-ghost btn-sm" onclick="openM('m-sms')">💬 SMS</button>
+                <button class="btn btn-ghost btn-sm" onclick="openM('m-email')">✉️ Email</button>
+              </div>
+            </div>
+            <div class="call-controls">
+              <div class="ctrl-btn" id="btn-mute" onclick="toggleMute()">
+                <div class="ctrl-ico">🎤</div>
+                <div class="ctrl-lbl">Mute</div>
+              </div>
+              <div class="ctrl-btn" id="btn-hold" onclick="toggleHold()">
+                <div class="ctrl-ico">⏸</div>
+                <div class="ctrl-lbl">Hold</div>
+              </div>
+              <div class="ctrl-btn" id="btn-rec" onclick="toggleRec()">
+                <div class="ctrl-ico">⏺</div>
+                <div class="ctrl-lbl">Record</div>
+              </div>
+              <div class="ctrl-btn" onclick="openM('m-vm')">
+                <div class="ctrl-ico">📭</div>
+                <div class="ctrl-lbl">VM Drop</div>
+              </div>
+              <div class="ctrl-btn" onclick="openM('m-xfer')">
+                <div class="ctrl-ico">↪</div>
+                <div class="ctrl-lbl">Transfer</div>
+              </div>
+              <div class="ctrl-btn" onclick="openM('m-dp')">
+                <div class="ctrl-ico">⌨️</div>
+                <div class="ctrl-lbl">Dialpad</div>
+              </div>
+              <div class="ctrl-btn" onclick="openM('m-sched')">
+                <div class="ctrl-ico">📅</div>
+                <div class="ctrl-lbl">Schedule</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dispo-label">Disposition</div>
+          <div class="dispo-btns" id="dispo-btns">
+            <div class="dispo-btn" onclick="setDisp(this,'Connected')">✅ Connected</div>
+            <div class="dispo-btn" onclick="setDisp(this,'No Answer')">🔇 No Answer</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Voicemail')">📭 Voicemail</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Callback')">📅 Callback</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Not Interested')">🚫 Not Interested</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Wrong Number')">❌ Wrong #</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Follow Up')">📌 Follow Up</div>
+            <div class="dispo-btn" onclick="setDisp(this,'Demo Booked')">🎉 Demo Booked</div>
+          </div>
+
+          <div class="call-big-btns">
+            <button class="big-btn call" id="btn-call" onclick="startCall()">
+              <span style="font-size:22px">📞</span>
+              <span>CALL</span>
+            </button>
+            <button class="big-btn hang" id="btn-hang" onclick="endCall()" style="display:none">
+              <span style="font-size:22px">📵</span>
+              <span>HANG UP</span>
+            </button>
+            <button class="big-btn next" onclick="nextContact()">
+              <span style="font-size:18px">⏭</span>
+              <span>SKIP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: INFO PANEL -->
+      <div class="rpanel">
+        <div class="rp-tabs">
+          <button class="rpt on" onclick="swRpTab('notes',this)">Notes</button>
+          <button class="rpt" onclick="swRpTab('detail',this)">Detail</button>
+          <button class="rpt" onclick="swRpTab('history',this)">History</button>
+          <button class="rpt" onclick="swRpTab('ai',this)">AI</button>
+          <button class="rpt" onclick="swRpTab('stats',this)">Stats</button>
+        </div>
+        <div class="rp-body">
+          <!-- Notes -->
+          <div class="rp-pane on" id="rp-notes">
+            <textarea class="note-ta" id="note-ta" placeholder="Call notes..." oninput="onNoteChange()"></textarea>
+            <div class="note-actions">
+              <button class="btn btn-ghost btn-sm" onclick="saveNote()">💾 Save</button>
+              <button class="btn btn-ghost btn-sm" onclick="stampNote()">🕐 Timestamp</button>
+              <button class="btn btn-ghost btn-sm" onclick="clearNote()">🗑 Clear</button>
+            </div>
+            <div class="note-ins">
+              <div class="ins-tag" onclick="insNote('Follow up: ')">Follow Up</div>
+              <div class="ins-tag" onclick="insNote('Decision maker: ')">DM</div>
+              <div class="ins-tag" onclick="insNote('Budget: ')">Budget</div>
+              <div class="ins-tag" onclick="insNote('Pain point: ')">Pain Point</div>
+              <div class="ins-tag" onclick="insNote('Next step: ')">Next Step</div>
+            </div>
+          </div>
+          <!-- Detail -->
+          <div class="rp-pane" id="rp-detail">
+            <div class="detail-field">
+              <div class="df-label">Email</div>
+              <input class="df-val" id="df-email" placeholder="—">
+            </div>
+            <div class="detail-field">
+              <div class="df-label">Title / Role</div>
+              <input class="df-val" id="df-title" placeholder="—">
+            </div>
+            <div class="detail-field">
+              <div class="df-label">LinkedIn</div>
+              <input class="df-val" id="df-linkedin" placeholder="—">
+            </div>
+            <div class="detail-field">
+              <div class="df-label">Industry</div>
+              <input class="df-val" id="df-industry" placeholder="—">
+            </div>
+            <div class="detail-field">
+              <div class="df-label">Lead Source</div>
+              <input class="df-val" id="df-source" placeholder="—">
+            </div>
+            <div class="detail-field">
+              <div class="df-label">Score</div>
+              <input class="df-val" id="df-score" placeholder="—" type="number">
+            </div>
+            <button class="btn btn-g btn-sm" onclick="saveDetail()" style="width:100%">Save Changes</button>
+          </div>
+          <!-- History -->
+          <div class="rp-pane" id="rp-history">
+            <div id="rp-hist-list"><div class="ep"><div class="ep-i">📋</div><div class="ep-h">No history yet</div></div></div>
+          </div>
+          <!-- AI -->
+          <div class="rp-pane" id="rp-ai">
+            <div class="ai-actions">
+              <div class="ai-act" onclick="aiAction('objection')">Handle Objection</div>
+              <div class="ai-act" onclick="aiAction('opener')">Cold Opener</div>
+              <div class="ai-act" onclick="aiAction('email')">Email Draft</div>
+              <div class="ai-act" onclick="aiAction('summary')">Call Summary</div>
+              <div class="ai-act" onclick="aiAction('followup')">Follow-Up Script</div>
+            </div>
+            <div class="ai-output" id="ai-out">Select an action or type a custom request...</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <input class="fi" id="ai-custom" placeholder="Custom AI request..." style="flex:1;background:var(--raised)">
+              <button class="btn btn-g btn-sm" onclick="aiRun()">Go</button>
+            </div>
+            <div class="ai-key-section" id="ai-key-section">
+              <div class="ai-key-label">Anthropic API Key (optional — for real AI)</div>
+              <div style="display:flex;gap:6px;">
+                <input class="fi" id="ai-key-inp" type="password" placeholder="sk-ant-..." style="flex:1;background:var(--raised)">
+                <button class="btn btn-ghost btn-sm" onclick="saveAIKey()">Save</button>
+              </div>
+            </div>
+          </div>
+          <!-- Stats -->
+          <div class="rp-pane" id="rp-stats">
+            <div id="rp-stats-body"><div class="ep"><div class="ep-i">📊</div><div class="ep-h">Select a contact to see stats</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LEADS PAGE ══════════════════════════════════════════════════ -->
+    <div class="page leads-page" id="page-leads">
+      <div class="leads-toolbar">
+        <input class="tbar-search" id="leads-search" type="text" placeholder="🔍 Search leads..." oninput="renderLeads()">
+        <select class="tbar-select" id="leads-filter" onchange="renderLeads()">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="connected">Connected</option>
+          <option value="noanswer">No Answer</option>
+          <option value="voicemail">Voicemail</option>
+          <option value="callback">Callback</option>
+          <option value="done">Done</option>
+        </select>
+        <select class="tbar-select" id="leads-camp" onchange="renderLeads()">
+          <option value="">All Campaigns</option>
+        </select>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="openM('m-import')">↑ Import CSV</button>
+          <button class="btn btn-g btn-sm" onclick="openM('m-add')">+ Add Lead</button>
+          <button class="btn btn-ghost btn-sm" onclick="exportCSV()">↓ Export</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--r1);border-color:var(--r2)" onclick="bulkDelete()">🗑 Delete Selected</button>
+        </div>
+      </div>
+      <div class="leads-table-wrap">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="chk-all" onchange="toggleAll(this)"></th>
+              <th onclick="sortLeads('name')">Name ↕</th>
+              <th onclick="sortLeads('company')">Company ↕</th>
+              <th onclick="sortLeads('phone')">Phone</th>
+              <th onclick="sortLeads('status')">Status ↕</th>
+              <th onclick="sortLeads('score')">Score ↕</th>
+              <th onclick="sortLeads('campaign')">Campaign ↕</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══ CAMPAIGNS PAGE ══════════════════════════════════════════════ -->
+    <div class="page camps-page" id="page-campaigns">
+      <div class="camps-toolbar">
+        <div style="font-size:14px;font-weight:700;color:var(--t1)">Campaigns</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-g btn-sm" onclick="openM('m-newcamp')">+ New Campaign</button>
+        </div>
+      </div>
+      <div class="camps-grid-wrap">
+        <div class="camps-grid" id="camps-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══ TEAM PAGE ══════════════════════════════════════════════════ -->
+    <div class="page team-page" id="page-team">
+      <div class="team-toolbar">
+        <div style="font-size:14px;font-weight:700;color:var(--t1)">Team Members</div>
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button class="btn btn-g btn-sm" onclick="openM('m-addrep')">+ Add Rep</button>
+        </div>
+      </div>
+      <div class="team-grid-wrap">
+        <div class="team-grid" id="team-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══ ANALYTICS PAGE ══════════════════════════════════════════════ -->
+    <div class="page analytics-page" id="page-analytics">
+      <div class="an-toolbar">
+        <div style="font-size:14px;font-weight:700;color:var(--t1)">Analytics</div>
+        <select class="tbar-select" id="an-period">
+          <option value="today">Today</option>
+          <option value="week">This Week</option>
+          <option value="month">This Month</option>
+          <option value="all">All Time</option>
+        </select>
+        <div style="margin-left:auto;">
+          <button class="btn btn-ghost btn-sm" onclick="exportHistory()">↓ Export History</button>
+        </div>
+      </div>
+      <div class="an-body" id="an-body"></div>
+    </div>
+
+    <!-- ═══ SETTINGS PAGE ══════════════════════════════════════════════ -->
+    <div class="page settings-page" id="page-settings" style="display:none!important;flex-direction:row!important;">
+      <div class="st-nav" id="st-nav">
+        <div class="st-nav-item active" onclick="swSettings('twilio',this)">📞 Twilio / Calls</div>
+        <div class="st-nav-item" onclick="swSettings('numbers',this)">📱 Phone Numbers</div>
+        <div class="st-nav-item" onclick="swSettings('ai',this)">🤖 AI Assistant</div>
+        <div class="st-nav-item" onclick="swSettings('compliance',this)">⚖️ Compliance</div>
+        <div class="st-nav-item" onclick="swSettings('automation',this)">⚡ Automation</div>
+        <div class="st-nav-item" onclick="swSettings('account',this)">👤 My Account</div>
+        <div class="st-nav-item" onclick="swSettings('data',this)">💾 Data</div>
+      </div>
+      <div class="st-panel" id="st-panel"></div>
+    </div>
+
+  </div><!-- /pages -->
+</div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════════════════════════════════ -->
+
+<!-- Add Contact -->
+<div class="modal-overlay" id="m-add">
+  <div class="modal m-lg">
+    <div class="m-hdr"><div class="m-title">Add Contact</div><button class="m-x" onclick="closeM('m-add')">✕</button></div>
+    <div class="m-body">
+      <div class="fg2">
+        <div class="fg"><label class="fl">First + Last Name *</label><input class="fi" id="ac-name" placeholder="Jane Smith"></div>
+        <div class="fg"><label class="fl">Phone Number *</label><input class="fi" id="ac-phone" placeholder="+1 (555) 000-0000" type="tel"></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Company</label><input class="fi" id="ac-co" placeholder="Acme Corp"></div>
+        <div class="fg"><label class="fl">Title</label><input class="fi" id="ac-title" placeholder="VP of Sales"></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Email</label><input class="fi" id="ac-email" type="email" placeholder="jane@acme.com"></div>
+        <div class="fg"><label class="fl">Campaign</label>
+          <select class="fs" id="ac-camp"><option value="">— None —</option></select>
+        </div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Industry</label><input class="fi" id="ac-industry" placeholder="SaaS"></div>
+        <div class="fg"><label class="fl">Lead Source</label>
+          <select class="fs" id="ac-source">
+            <option>Outbound</option><option>Inbound</option><option>Referral</option>
+            <option>LinkedIn</option><option>Website</option><option>Cold Email</option><option>List Purchase</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Notes</label>
+        <textarea class="fi" id="ac-notes" rows="3" placeholder="Any notes..."></textarea>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-add')">Cancel</button>
+      <button class="btn btn-g" onclick="addContact()">Add to Queue</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import CSV -->
+<div class="modal-overlay" id="m-import">
+  <div class="modal m-xl">
+    <div class="m-hdr"><div class="m-title">Import Leads</div><button class="m-x" onclick="closeM('m-import')">✕</button></div>
+    <div class="m-body">
+      <div class="twilio-note">
+        📋 <b>CSV Format:</b> Name, Phone, Company, Email, Title, Industry, Source, Notes<br>
+        First row can be headers (auto-detected). One contact per row.
+      </div>
+      <div class="fg">
+        <label class="fl">Assign to Campaign</label>
+        <select class="fs" id="imp-camp"><option value="">— None —</option></select>
+      </div>
+      <div style="border:2px dashed var(--ln3);border-radius:var(--r10);padding:20px;text-align:center;margin-bottom:14px;cursor:pointer;" onclick="document.getElementById('imp-file').click()">
+        <div style="font-size:24px;margin-bottom:8px;">📁</div>
+        <div style="font-size:13px;font-weight:600;color:var(--t2);margin-bottom:4px;">Click to upload CSV / TXT file</div>
+        <div style="font-size:11px;color:var(--t4)">or paste data below</div>
+        <input type="file" id="imp-file" accept=".csv,.txt" style="display:none" onchange="handleFile(this)">
+      </div>
+      <div class="fg">
+        <label class="fl">Paste CSV Data</label>
+        <textarea class="fi" id="imp-text" rows="8" placeholder="Name,Phone,Company&#10;Jane Smith,+15551234567,Acme Corp&#10;John Doe,+15559876543,Globex" oninput="previewImport()"></textarea>
+      </div>
+      <div id="imp-preview" style="display:none;">
+        <div class="sep"></div>
+        <div style="font-size:11px;font-weight:600;color:var(--t3);margin-bottom:8px;">Preview: <span id="imp-count">0</span> contacts</div>
+        <div id="imp-prev-list" style="max-height:160px;overflow-y:auto;"></div>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-import')">Cancel</button>
+      <button class="btn btn-g" onclick="doImport()">Import Leads</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dialpad -->
+<div class="modal-overlay" id="m-dp">
+  <div class="modal m-sm">
+    <div class="m-hdr"><div class="m-title">Dialpad</div><button class="m-x" onclick="closeM('m-dp')">✕</button></div>
+    <div class="m-body">
+      <input class="dp-display" id="dp-display" type="text" placeholder="Dial number...">
+      <div class="dp-grid">
+        <div class="dp-key" onclick="dpKey('1')"><div class="dk-n">1</div><div class="dk-l">&nbsp;</div></div>
+        <div class="dp-key" onclick="dpKey('2')"><div class="dk-n">2</div><div class="dk-l">ABC</div></div>
+        <div class="dp-key" onclick="dpKey('3')"><div class="dk-n">3</div><div class="dk-l">DEF</div></div>
+        <div class="dp-key" onclick="dpKey('4')"><div class="dk-n">4</div><div class="dk-l">GHI</div></div>
+        <div class="dp-key" onclick="dpKey('5')"><div class="dk-n">5</div><div class="dk-l">JKL</div></div>
+        <div class="dp-key" onclick="dpKey('6')"><div class="dk-n">6</div><div class="dk-l">MNO</div></div>
+        <div class="dp-key" onclick="dpKey('7')"><div class="dk-n">7</div><div class="dk-l">PQRS</div></div>
+        <div class="dp-key" onclick="dpKey('8')"><div class="dk-n">8</div><div class="dk-l">TUV</div></div>
+        <div class="dp-key" onclick="dpKey('9')"><div class="dk-n">9</div><div class="dk-l">WXYZ</div></div>
+        <div class="dp-key" onclick="dpKey('*')"><div class="dk-n">*</div><div class="dk-l">&nbsp;</div></div>
+        <div class="dp-key" onclick="dpKey('0')"><div class="dk-n">0</div><div class="dk-l">+</div></div>
+        <div class="dp-key" onclick="dpKey('#')"><div class="dk-n">#</div><div class="dk-l">&nbsp;</div></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost" style="flex:1" onclick="dpBk()">⌫ Delete</button>
+        <button class="btn btn-g" style="flex:2" onclick="dpDial()">📞 Call</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SMS -->
+<div class="modal-overlay" id="m-sms">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Send SMS</div><button class="m-x" onclick="closeM('m-sms')">✕</button></div>
+    <div class="m-body">
+      <div class="fg"><label class="fl">To</label><input class="fi" id="sms-to" readonly></div>
+      <div class="fg">
+        <label class="fl">Templates</label>
+        <div class="template-row">
+          <div class="tpl" onclick="applyTpl('sms','Hi {name}, following up on our call. Available for a quick chat this week?')">Follow Up</div>
+          <div class="tpl" onclick="applyTpl('sms','Hi {name}, I sent over some info — let me know if you have questions!')">Info Sent</div>
+          <div class="tpl" onclick="applyTpl('sms','Hey {name}, I just left a voicemail. Would love to connect!')">Voicemail</div>
+          <div class="tpl" onclick="applyTpl('sms','Hi {name}, are you still interested in {product}? Happy to jump on a quick call.')">Re-Engage</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Message</label>
+        <textarea class="fi" id="sms-body" rows="5" placeholder="Type your message..." oninput="smsCount()"></textarea>
+        <div class="sms-count"><span id="sms-chars">0</span>/160 chars — <span id="sms-segs">1</span> segment</div>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-sms')">Cancel</button>
+      <button class="btn btn-g" onclick="sendSMS()">Send SMS</button>
+    </div>
+  </div>
+</div>
+
+<!-- Email -->
+<div class="modal-overlay" id="m-email">
+  <div class="modal m-lg">
+    <div class="m-hdr"><div class="m-title">Send Email</div><button class="m-x" onclick="closeM('m-email')">✕</button></div>
+    <div class="m-body">
+      <div class="fg2">
+        <div class="fg"><label class="fl">To</label><input class="fi" id="em-to" readonly></div>
+        <div class="fg"><label class="fl">From (your email)</label><input class="fi" id="em-from" placeholder="you@company.com"></div>
+      </div>
+      <div class="fg"><label class="fl">Subject</label><input class="fi" id="em-subj" placeholder="Quick question about {company}"></div>
+      <div class="fg">
+        <label class="fl">Templates</label>
+        <div class="template-row">
+          <div class="tpl" onclick="applyTpl('email-subj','Following up on our call','email-body','Hi {name},\n\nGreat connecting with you today. As discussed, I\'m sending over some information.\n\nWould you be available for a 15-minute demo this week?\n\nBest,')">Post-Call</div>
+          <div class="tpl" onclick="applyTpl('email-subj','Introducing Velo Dialer for {company}','email-body','Hi {name},\n\nI noticed {company} might benefit from our sales acceleration platform. We help teams 3x their connect rates.\n\nWorth a 10-minute call?\n\nBest,')">Cold Intro</div>
+          <div class="tpl" onclick="applyTpl('email-subj','Checking in {name}','email-body','Hi {name},\n\nI left a voicemail earlier — wanted to follow up via email as well.\n\nIs this still a priority for you?\n\nBest,')">Voicemail FU</div>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Body</label><textarea class="fi" id="em-body" rows="8" placeholder="Email body..."></textarea></div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-email')">Cancel</button>
+      <button class="btn btn-g" onclick="sendEmail()">Send Email</button>
+    </div>
+  </div>
+</div>
+
+<!-- VM Drop -->
+<div class="modal-overlay" id="m-vm">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Voicemail Drop</div><button class="m-x" onclick="closeM('m-vm')">✕</button></div>
+    <div class="m-body">
+      <div style="font-size:11px;color:var(--t4);margin-bottom:12px;line-height:1.6;">
+        ⚡ Select a pre-recorded voicemail to drop. The call will end automatically after the VM is placed.
+      </div>
+      <div class="vm-option" id="vm-1" onclick="selVM(1)">
+        <span style="font-size:20px">📭</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--t1);">Standard Follow-Up</div>
+          <div style="font-size:11px;color:var(--t3);">"Hi [Name], this is [Rep] from [Company]. I'm calling about..."</div>
+        </div>
+      </div>
+      <div class="vm-option" id="vm-2" onclick="selVM(2)">
+        <span style="font-size:20px">📞</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--t1);">Short Intro</div>
+          <div style="font-size:11px;color:var(--t3);">"Hey [Name], quick call — would love to connect. Call me back at..."</div>
+        </div>
+      </div>
+      <div class="vm-option" id="vm-3" onclick="selVM(3)">
+        <span style="font-size:20px">🎯</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--t1);">Value Prop Drop</div>
+          <div style="font-size:11px;color:var(--t3);">"[Name], I have an idea that could [specific benefit] for [company]..."</div>
+        </div>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-vm')">Cancel</button>
+      <button class="btn btn-g" onclick="dropVM()">⚡ Drop Voicemail</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer -->
+<div class="modal-overlay" id="m-xfer">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Transfer Call</div><button class="m-x" onclick="closeM('m-xfer')">✕</button></div>
+    <div class="m-body">
+      <div class="xfer-mode">
+        <div class="xfer-btn sel" id="xfer-warm" onclick="selXfer('warm')">🤝 Warm</div>
+        <div class="xfer-btn" id="xfer-cold" onclick="selXfer('cold')">❄️ Cold</div>
+        <div class="xfer-btn" id="xfer-whisper" onclick="selXfer('whisper')">🔇 Whisper</div>
+      </div>
+      <div style="font-size:11px;color:var(--t4);margin-bottom:12px;line-height:1.6;" id="xfer-desc">
+        🤝 <b>Warm Transfer:</b> You stay on the line and introduce the prospect to the new rep before disconnecting.
+      </div>
+      <div class="fg"><label class="fl">Transfer to Rep</label>
+        <select class="fs" id="xfer-rep"><option value="">— Select Rep —</option></select>
+      </div>
+      <div class="fg"><label class="fl">Or enter external number</label>
+        <input class="fi" id="xfer-num" placeholder="+1 (555) 000-0000" type="tel">
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-xfer')">Cancel</button>
+      <button class="btn btn-g" onclick="doTransfer()">Transfer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Schedule Callback -->
+<div class="modal-overlay" id="m-sched">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Schedule Callback</div><button class="m-x" onclick="closeM('m-sched')">✕</button></div>
+    <div class="m-body">
+      <div class="fg"><label class="fl">Contact</label><input class="fi" id="sched-name" readonly></div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Date</label><input class="fi" id="sched-date" type="date"></div>
+        <div class="fg"><label class="fl">Time</label><input class="fi" id="sched-time" type="time" value="09:00"></div>
+      </div>
+      <div class="fg"><label class="fl">Timezone</label>
+        <select class="fs" id="sched-tz">
+          <option>Eastern (ET)</option><option>Central (CT)</option>
+          <option>Mountain (MT)</option><option>Pacific (PT)</option>
+          <option>UTC</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Note</label><input class="fi" id="sched-note" placeholder="What to discuss..."></div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-sched')">Cancel</button>
+      <button class="btn btn-g" onclick="doSched()">Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Caller ID Pool -->
+<div class="modal-overlay" id="m-cid">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Caller ID Pool</div><button class="m-x" onclick="closeM('m-cid')">✕</button></div>
+    <div class="m-body">
+      <div class="twilio-note">
+        🔄 <b>Local Presence:</b> Add multiple numbers to rotate Caller IDs, increasing answer rates. Numbers must be purchased in Twilio.
+      </div>
+      <div class="fg">
+        <label class="fl">Active Numbers</label>
+        <div class="chip-row" id="cid-chips"></div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Add Number</label><input class="fi" id="cid-new" placeholder="+1 (555) 000-0000" type="tel"></div>
+        <div class="fg" style="display:flex;align-items:flex-end;">
+          <button class="btn btn-g" style="width:100%" onclick="addCID()">Add</button>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Rotation Strategy</label>
+        <select class="fs" id="cid-strategy">
+          <option value="round">Round Robin</option>
+          <option value="random">Random</option>
+          <option value="area">Match Area Code</option>
+        </select>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-g" onclick="closeM('m-cid')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Campaign -->
+<div class="modal-overlay" id="m-newcamp">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">New Campaign</div><button class="m-x" onclick="closeM('m-newcamp')">✕</button></div>
+    <div class="m-body">
+      <div class="fg"><label class="fl">Campaign Name *</label><input class="fi" id="nc-name" placeholder="Q4 Outbound 2024"></div>
+      <div class="fg"><label class="fl">Description</label><input class="fi" id="nc-desc" placeholder="Cold outreach to SMB leads..."></div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Daily Call Goal</label><input class="fi" id="nc-goal" type="number" value="50"></div>
+        <div class="fg"><label class="fl">Priority</label>
+          <select class="fs" id="nc-pri"><option>High</option><option>Medium</option><option>Low</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-newcamp')">Cancel</button>
+      <button class="btn btn-g" onclick="addCampaign()">Create Campaign</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Rep -->
+<div class="modal-overlay" id="m-addrep">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Add Team Rep</div><button class="m-x" onclick="closeM('m-addrep')">✕</button></div>
+    <div class="m-body">
+      <div style="background:var(--gd);border:1px solid var(--g3);border-radius:var(--r8);padding:10px 12px;font-size:11px;color:var(--g2);line-height:1.6;margin-bottom:14px;">
+        ✅ This rep will be able to log into Velo Dialer with the credentials you set below.
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Full Name *</label><input class="fi" id="rep-name" placeholder="Jordan Lee"></div>
+        <div class="fg"><label class="fl">Role</label>
+          <select class="fs" id="rep-role"><option>Sales Rep</option><option>Senior Rep</option><option>Manager</option><option>Admin</option></select>
+        </div>
+      </div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Username *</label><input class="fi" id="rep-user" placeholder="jordan_lee" autocomplete="off"></div>
+        <div class="fg"><label class="fl">Password *</label><input class="fi" id="rep-pass" type="password" placeholder="Min 6 chars" autocomplete="new-password"></div>
+      </div>
+      <div class="fg"><label class="fl">Assigned Caller IDs (optional)</label><input class="fi" id="rep-cids" placeholder="+1 555 100-0001, +1 555 100-0002"></div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="closeM('m-addrep')">Cancel</button>
+      <button class="btn btn-g" onclick="addRep()">Add Rep</button>
+    </div>
+  </div>
+</div>
+
+<!-- Monitor / Barge -->
+<div class="modal-overlay" id="m-barge">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Monitor &amp; Coach</div><button class="m-x" onclick="closeM('m-barge')">✕</button></div>
+    <div class="m-body">
+      <div style="font-size:11px;color:var(--t4);margin-bottom:14px;line-height:1.7;">
+        👁 <b>Listen:</b> You hear everything, neither party knows you're there.<br>
+        🔇 <b>Whisper:</b> You can talk to the rep but the prospect can't hear you.<br>
+        📞 <b>Barge:</b> You join the call, all three parties can hear each other.
+      </div>
+      <div id="barge-list"><div class="ep"><div class="ep-s">No reps currently on a call.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Account Settings -->
+<div class="modal-overlay" id="m-account">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">My Account</div><button class="m-x" onclick="closeM('m-account')">✕</button></div>
+    <div class="m-body">
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" id="acct-name"></div>
+      <div class="fg"><label class="fl">Username</label><input class="fi" id="acct-user" readonly style="opacity:.5"></div>
+      <div class="fg"><label class="fl">Role</label><input class="fi" id="acct-role" readonly style="opacity:.5"></div>
+      <div class="sep"></div>
+      <div class="fg"><label class="fl">New Password (leave blank to keep)</label><input class="fi" id="acct-pass" type="password" placeholder="••••••••"></div>
+      <div class="fg"><label class="fl">Confirm New Password</label><input class="fi" id="acct-conf" type="password" placeholder="••••••••"></div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost btn-sm" onclick="doLogout()" style="margin-right:auto;color:var(--r1)">Sign Out</button>
+      <button class="btn btn-ghost" onclick="closeM('m-account')">Cancel</button>
+      <button class="btn btn-g" onclick="saveAcct()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Filter -->
+<div class="modal-overlay" id="m-filter">
+  <div class="modal m-md">
+    <div class="m-hdr"><div class="m-title">Filter Queue</div><button class="m-x" onclick="closeM('m-filter')">✕</button></div>
+    <div class="m-body">
+      <div class="fg"><label class="fl">Campaign</label><select class="fs" id="filt-camp"><option value="">All Campaigns</option></select></div>
+      <div class="fg"><label class="fl">Min Score</label><input class="fi" id="filt-score" type="number" placeholder="0" min="0" max="100"></div>
+      <div class="fg"><label class="fl">Industry</label><input class="fi" id="filt-industry" placeholder="Leave blank for all"></div>
+    </div>
+    <div class="m-footer">
+      <button class="btn btn-ghost" onclick="clearFilters()">Clear</button>
+      <button class="btn btn-g" onclick="applyFilters()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+//  VELO DIALER  ·  Enterprise Sales Platform  ·  velodialer.com
+//  Complete frontend — no server required for demo mode
+//  Twilio backend: configure in Settings → Twilio
+// ═══════════════════════════════════════════════════════════════════════
+
+// ── UTILITIES ─────────────────────────────────────────────────────────
+const gEl = id => document.getElementById(id);
+const uid  = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const now  = () => Date.now();
+
+function avColor(name) {
+  if (!name) return '#546080';
+  const colors = ['#00c468','#3b82f6','#a855f7','#f59e0b','#ef4444','#06b6d4','#ec4899','#84cc16'];
+  let h = 0; for (let i=0;i<name.length;i++) h = name.charCodeAt(i)+((h<<5)-h);
+  return colors[Math.abs(h)%colors.length];
+}
+
+function initials(name) {
+  if (!name) return '??';
+  return name.trim().split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+}
+
+function fmtTime(secs) {
+  const m = Math.floor(secs/60), s = secs%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function toast(msg, type='info') {
+  const area = gEl('toast-area');
+  const el = document.createElement('div');
+  el.className = `toast toast-${type==='ok'?'ok':type==='er'?'er':'info'}`;
+  el.textContent = msg;
+  area.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(8px)'; el.style.transition='.2s'; setTimeout(()=>el.remove(),200); },3000);
+}
+
+// ── STATE ──────────────────────────────────────────────────────────────
+let currentUser = null;
+const S = {
+  contacts: [],
+  history: [],
+  campaigns: [],
+  reps: [],
+  cidPool: [],
+  cidStrategy: 'round',
+  cidIdx: 0,
+  curIdx: -1,
+  curContact: null,
+  qTab: 'all',
+  rpTab: 'notes',
+  stTab: 'twilio',
+  adOn: false,
+  adTimer: null,
+  adCountdown: 5,
+  callTimer: null,
+  callSecs: 0,
+  callActive: false,
+  muted: false,
+  onHold: false,
+  recording: false,
+  selDispo: null,
+  vmSel: 0,
+  xferMode: 'warm',
+  aiKey: '',
+  filters: { camp:'', score:0, industry:'' },
+  leadSort: { col:'name', dir:1 },
+  stats: { calls:0, conn:0, vm:0, na:0, dur:0 },
+  twilioConfig: { acct:'', token:'', number:'' },
+};
+
+// ── STORAGE ────────────────────────────────────────────────────────────
+const KEY = () => 'velo_' + currentUser.id + '_';
+
+function persist() {
+  if (!currentUser) return;
+  const k = KEY();
+  try {
+    localStorage.setItem(k+'contacts',   JSON.stringify(S.contacts));
+    localStorage.setItem(k+'history',    JSON.stringify(S.history));
+    localStorage.setItem(k+'campaigns',  JSON.stringify(S.campaigns));
+    localStorage.setItem(k+'reps',       JSON.stringify(S.reps));
+    localStorage.setItem(k+'cidPool',    JSON.stringify(S.cidPool));
+    localStorage.setItem(k+'cidStrategy',S.cidStrategy);
+    localStorage.setItem(k+'stats',      JSON.stringify(S.stats));
+    localStorage.setItem(k+'twilio',     JSON.stringify(S.twilioConfig));
+    localStorage.setItem(k+'aiKey',      S.aiKey);
+  } catch(e) { console.warn('Storage full',e); }
+}
+
+function loadData() {
+  const k = KEY();
+  try {
+    const raw = (key,def) => { const v=localStorage.getItem(k+key); return v?JSON.parse(v):def; };
+    S.contacts   = raw('contacts',[]);
+    S.history    = raw('history',[]);
+    S.campaigns  = raw('campaigns',[]);
+    S.reps       = raw('reps',[]);
+    S.cidPool    = raw('cidPool',[]);
+    S.cidStrategy= localStorage.getItem(k+'cidStrategy')||'round';
+    S.stats      = raw('stats',{calls:0,conn:0,vm:0,na:0,dur:0});
+    S.twilioConfig = raw('twilio',{acct:'',token:'',number:''});
+    S.aiKey      = localStorage.getItem(k+'aiKey')||'';
+  } catch(e) { console.warn('Load error',e); }
+}
+
+// ── USERS / AUTH ───────────────────────────────────────────────────────
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem('velo_users')||'[]'); } catch{ return []; }
+}
+function saveUsers(users) {
+  localStorage.setItem('velo_users', JSON.stringify(users));
+}
+
+// ── LOGIN TABS ── (the key fix: simple, direct, no dependencies)
+function switchTab(mode) {
+  // Tab buttons
+  const t1 = gEl('ltab-signin'), t2 = gEl('ltab-setup');
+  const f1 = gEl('form-signin'), f2 = gEl('form-setup');
+  if (mode === 'signin') {
+    t1.className = 'login-tab active';
+    t2.className = 'login-tab';
+    f1.style.display = '';
+    f2.style.display = 'none';
+  } else {
+    t1.className = 'login-tab';
+    t2.className = 'login-tab active';
+    f1.style.display = 'none';
+    f2.style.display = '';
+  }
+}
+
+function renderTeamChips() {
+  const users = getUsers().filter(u => !u.isAdmin);
+  const sect = gEl('login-team-sect');
+  const list = gEl('login-team-list');
+  if (!users.length || !sect) { if(sect) sect.style.display='none'; return; }
+  sect.style.display = '';
+  if (!list) return;
+  list.innerHTML = users.map(u => {
+    const col = avColor(u.name);
+    return `<div class="team-chip" onclick="quickFill('${u.username}')">
+      <div class="tc-av" style="background:${col}18;color:${col}">${initials(u.name)}</div>
+      ${u.name}
+    </div>`;
+  }).join('');
+}
+
+function quickFill(username) {
+  if (gEl('si-user')) gEl('si-user').value = username;
+  if (gEl('si-pass')) gEl('si-pass').focus();
+}
+
+function doSignin() {
+  const user = (gEl('si-user').value||'').trim();
+  const pass =  gEl('si-pass').value||'';
+  const err  =  gEl('signin-err');
+  const show = m => { err.textContent=m; err.style.display=''; };
+  if (!user||!pass) return show('Please enter username and password.');
+  const users = getUsers();
+  const found = users.find(u => u.username===user && u.password===btoa(pass));
+  if (!found) return show('Invalid username or password.');
+  err.style.display = 'none';
+  currentUser = found;
+  localStorage.setItem('velo_session', found.id);
+  launchApp();
+}
+
+function doSetup() {
+  const name = (gEl('su-name').value||'').trim();
+  const user = (gEl('su-user').value||'').trim();
+  const pass =  gEl('su-pass').value||'';
+  const conf =  gEl('su-conf').value||'';
+  const err  =  gEl('setup-err');
+  const show = m => { err.textContent=m; err.style.display=''; };
+  if (!name||!user||!pass) return show('Name, username, and password are required.');
+  if (pass.length < 6) return show('Password must be at least 6 characters.');
+  if (pass !== conf) return show('Passwords do not match.');
+  const users = getUsers();
+  if (users.find(u=>u.username===user)) return show('That username is taken. Try another.');
+  err.style.display = 'none';
+  const newUser = { id:uid(), name, username:user, password:btoa(pass), role:'Admin', isAdmin:true, company:(gEl('su-company').value||'').trim() };
+  users.push(newUser);
+  saveUsers(users);
+  currentUser = newUser;
+  localStorage.setItem('velo_session', newUser.id);
+  launchApp();
+}
+
+function checkSession() {
+  const sid = localStorage.getItem('velo_session');
+  if (!sid) return false;
+  const users = getUsers();
+  const found = users.find(u=>u.id===sid);
+  if (!found) return false;
+  currentUser = found;
+  launchApp();
+  return true;
+}
+
+function launchApp() {
+  loadData();
+  gEl('login-screen').style.display = 'none';
+  gEl('app').style.display = 'flex';
+  // Update user chip
+  const col = avColor(currentUser.name);
+  const av = gEl('u-av');
+  if (av) { av.style.background=col+'18'; av.style.color=col; av.textContent=initials(currentUser.name); }
+  if (gEl('u-name')) gEl('u-name').textContent = currentUser.name;
+  if (gEl('u-role')) gEl('u-role').textContent = currentUser.role;
+  updateCIDDisplay();
+  renderAll();
+  // Populate campaign dropdowns
+  populateCampDropdowns();
+}
+
+function doLogout() {
+  if (!confirm('Sign out of Velo Dialer?')) return;
+  localStorage.removeItem('velo_session');
+  currentUser = null;
+  gEl('app').style.display = 'none';
+  gEl('login-screen').style.display = 'flex';
+  // Reset form
+  if(gEl('si-user')) gEl('si-user').value='';
+  if(gEl('si-pass')) gEl('si-pass').value='';
+  switchTab('signin');
+  renderTeamChips();
+  closeM('m-account');
+}
+
+// ── NAVIGATION ─────────────────────────────────────────────────────────
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tb-btn').forEach(b=>b.classList.remove('active'));
+  const pg = gEl('page-'+id);
+  if (pg) {
+    pg.classList.add('active');
+    // Settings needs flex-direction:row
+    if (id==='settings') { pg.style.display='flex'; pg.style.flexDirection='row'; }
+  }
+  if (el) el.classList.add('active');
+  // Render page content
+  if (id==='leads') renderLeads();
+  if (id==='campaigns') renderCamps();
+  if (id==='team') renderTeam();
+  if (id==='analytics') renderAnalytics();
+  if (id==='settings') { swSettings(S.stTab, document.querySelector('.st-nav-item.active')||gEl('st-nav').firstElementChild); }
+}
+
+// ── QUEUE ──────────────────────────────────────────────────────────────
+function switchQTab(tab, el) {
+  S.qTab = tab;
+  document.querySelectorAll('.qt').forEach(b=>b.classList.remove('on'));
+  if (el) el.classList.add('on');
+  renderQ();
+}
+
+function renderQ() {
+  const list = gEl('cc-list');
+  if (!list) return;
+  const q = (gEl('q-search').value||'').toLowerCase();
+  let all = S.contacts.filter(c => {
+    const matchTab = S.qTab==='all'||c.status===S.qTab||
+      (S.qTab==='done'&&['connected','noanswer','voicemail','done'].includes(c.status))||
+      (S.qTab==='callback'&&c.status==='callback');
+    const matchQ = !q||(c.name||'').toLowerCase().includes(q)||
+      (c.phone||'').includes(q)||(c.company||'').toLowerCase().includes(q);
+    const matchFilt = (!S.filters.camp||c.campaign===S.filters.camp) &&
+      (!S.filters.score||c.score>=S.filters.score) &&
+      (!S.filters.industry||(c.industry||'').toLowerCase().includes(S.filters.industry.toLowerCase()));
+    return matchTab && matchQ && matchFilt;
+  });
+  // Update progress
+  const total = S.contacts.length;
+  const done = S.contacts.filter(c=>['connected','noanswer','voicemail','done'].includes(c.status)).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  if(gEl('q-fill')) gEl('q-fill').style.width=pct+'%';
+  if(gEl('q-pct')) gEl('q-pct').textContent=pct+'% complete';
+  if(gEl('q-counts')) gEl('q-counts').textContent=done+' / '+total;
+  if (!all.length) {
+    list.innerHTML = '<div class="ep"><div class="ep-i">📭</div><div class="ep-h">No contacts</div><div class="ep-s">Import a list or add contacts above.</div></div>';
+    return;
+  }
+  list.innerHTML = all.map((c,i) => {
+    const col = avColor(c.name);
+    const badge = {pending:'badge-pending',connected:'badge-done',noanswer:'badge-na',voicemail:'badge-vm',callback:'badge-cb',done:'badge-done'}[c.status]||'badge-pending';
+    const badgeTxt = {pending:'Pending',connected:'Connected',noanswer:'No Ans',voicemail:'VM',callback:'Callback',done:'Done'}[c.status]||c.status;
+    const isSelected = S.curContact && S.curContact.id===c.id;
+    return `<div class="qcard${isSelected?' selected':''}" onclick="selectContact('${c.id}')">
+      <div class="qcard-top">
+        <div class="qc-av" style="background:${col}18;color:${col}">${initials(c.name)}</div>
+        <div class="qc-info">
+          <div class="qc-name">${c.name||'Unknown'}</div>
+          <div class="qc-co">${c.company||'—'}</div>
+        </div>
+        <div class="qc-badge ${badge}">${badgeTxt}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="qc-phone">${c.phone||'—'}</div>
+        ${c.score?`<div class="qc-score">${c.score}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectContact(id) {
+  const c = S.contacts.find(x=>x.id===id);
+  if (!c) return;
+  S.curContact = c;
+  S.curIdx = S.contacts.indexOf(c);
+  // Show call state
+  gEl('state-empty').style.display = 'none';
+  gEl('state-call').style.display = 'flex';
+  // Update contact display
+  const col = avColor(c.name);
+  gEl('cc-avatar').style.background = col+'18';
+  gEl('cc-avatar').style.color = col;
+  gEl('cc-avatar').textContent = initials(c.name);
+  gEl('cc-name').textContent = c.name||'Unknown';
+  gEl('cc-co').textContent = c.company||'—';
+  gEl('cc-phone').textContent = c.phone||'—';
+  // Update detail pane
+  if(gEl('df-email')) gEl('df-email').value = c.email||'';
+  if(gEl('df-title')) gEl('df-title').value = c.title||'';
+  if(gEl('df-linkedin')) gEl('df-linkedin').value = c.linkedin||'';
+  if(gEl('df-industry')) gEl('df-industry').value = c.industry||'';
+  if(gEl('df-source')) gEl('df-source').value = c.source||'';
+  if(gEl('df-score')) gEl('df-score').value = c.score||'';
+  // Load notes
+  if(gEl('note-ta')) gEl('note-ta').value = c.notes||'';
+  // Update history pane
+  renderContactHistory(id);
+  renderQ();
+  // Clear dispo
+  document.querySelectorAll('.dispo-btn').forEach(b=>b.classList.remove('sel'));
+  S.selDispo = null;
+}
+
+function renderContactHistory(id) {
+  const hist = S.history.filter(h=>h.contactId===id).reverse();
+  const el = gEl('rp-hist-list');
+  if (!el) return;
+  if (!hist.length) { el.innerHTML='<div class="ep"><div class="ep-i">📋</div><div class="ep-h">No history</div></div>'; return; }
+  el.innerHTML = hist.map(h=>`
+    <div class="h-entry">
+      <div class="he-top"><div class="he-name">${h.outcome||'Call'}</div><div class="he-time">${h.date||''}</div></div>
+      <div class="he-outcome">Duration: ${fmtTime(h.dur||0)}</div>
+      ${h.notes?`<div class="he-note">${h.notes}</div>`:''}
+    </div>`).join('');
+}
+
+// ── CALLING ────────────────────────────────────────────────────────────
+function startCall() {
+  if (!S.curContact) { toast('Select a contact first','er'); return; }
+  if (S.callActive) return;
+  // Check Twilio config
+  if (!S.twilioConfig.acct || !S.twilioConfig.token) {
+    toast('Configure Twilio in Settings to make real calls — running in demo mode','info');
+  }
+  S.callActive = true;
+  S.callSecs = 0;
+  S.muted = false; S.onHold = false; S.recording = false;
+  // UI
+  gEl('btn-call').style.display = 'none';
+  gEl('btn-hang').style.display = 'flex';
+  gEl('call-pill').style.display = 'flex';
+  gEl('call-pill').className = 'call-status-pill pill-ringing';
+  gEl('pill-txt').textContent = 'Ringing...';
+  gEl('call-timer').textContent = '00:00';
+  gEl('conn-dot').style.background = 'var(--a1)';
+  gEl('conn-txt').textContent = 'Ringing';
+  // Simulate ring → connect after 3s
+  setTimeout(() => {
+    if (!S.callActive) return;
+    gEl('call-pill').className = 'call-status-pill pill-connected';
+    gEl('pill-txt').textContent = 'Connected';
+    gEl('conn-dot').style.background = 'var(--g2)';
+    gEl('conn-txt').textContent = 'Live Call';
+    // Start timer
+    S.callTimer = setInterval(() => {
+      S.callSecs++;
+      gEl('call-timer').textContent = fmtTime(S.callSecs);
+    }, 1000);
+    S.stats.conn++;
+    updateStatBar();
+  }, 3000);
+  S.stats.calls++;
+  updateStatBar();
+  toast('Calling '+S.curContact.phone+'...','info');
+  // Update CID display with next rotation
+  rotateCID();
+}
+
+function endCall() {
+  if (!S.callActive) return;
+  S.callActive = false;
+  clearInterval(S.callTimer);
+  const dur = S.callSecs;
+  S.stats.dur += dur;
+  // UI
+  gEl('btn-call').style.display = 'flex';
+  gEl('btn-hang').style.display = 'none';
+  gEl('call-pill').style.display = 'none';
+  gEl('conn-dot').style.background = 'var(--g2)';
+  gEl('conn-txt').textContent = 'Ready';
+  gEl('btn-mute').classList.remove('on');
+  gEl('btn-hold').classList.remove('on');
+  gEl('btn-rec').classList.remove('on');
+  S.muted=false; S.onHold=false; S.recording=false;
+  // Log history
+  if (S.curContact) {
+    const outcome = S.selDispo || (dur>5?'Connected':'No Answer');
+    S.history.push({
+      id:uid(), contactId:S.curContact.id, contactName:S.curContact.name,
+      outcome, dur, date:new Date().toLocaleString(),
+      notes: gEl('note-ta')?gEl('note-ta').value:'', repId:currentUser.id
+    });
+    // Update contact status
+    const idx = S.contacts.findIndex(c=>c.id===S.curContact.id);
+    if (idx>-1) {
+      const statusMap = {
+        'Connected':'connected','No Answer':'noanswer','Voicemail':'voicemail',
+        'Callback':'callback','Demo Booked':'connected','Not Interested':'done',
+        'Wrong Number':'done','Follow Up':'pending'
+      };
+      S.contacts[idx].status = statusMap[outcome]||'done';
+      S.contacts[idx].lastCall = new Date().toLocaleString();
+      S.contacts[idx].lastOutcome = outcome;
+    }
+    if(dur<=5){ S.stats.na++; } else if(S.selDispo==='Voicemail'){ S.stats.vm++; }
+    renderContactHistory(S.curContact.id);
+  }
+  persist();
+  renderQ();
+  updateStatBar();
+  toast('Call ended · '+fmtTime(dur),'ok');
+  // Auto-dial next
+  if (S.adOn) scheduleNext();
+}
+
+function nextContact() {
+  if (S.callActive) endCall();
+  const contacts = S.contacts.filter(c=>c.status==='pending');
+  if (!contacts.length) { toast('No more pending contacts','info'); return; }
+  // Find next after current
+  let idx = 0;
+  if (S.curContact) {
+    const pi = contacts.findIndex(c=>c.id===S.curContact.id);
+    idx = (pi+1) % contacts.length;
+  }
+  selectContact(contacts[idx].id);
+}
+
+function toggleMute() {
+  S.muted = !S.muted;
+  gEl('btn-mute').classList.toggle('on', S.muted);
+  toast(S.muted?'Muted':'Unmuted', S.muted?'info':'ok');
+}
+function toggleHold() {
+  S.onHold = !S.onHold;
+  gEl('btn-hold').classList.toggle('on', S.onHold);
+  toast(S.onHold?'Call on hold':'Resumed','info');
+}
+function toggleRec() {
+  S.recording = !S.recording;
+  gEl('btn-rec').classList.toggle('on', S.recording);
+  toast(S.recording?'Recording started':'Recording stopped', S.recording?'ok':'info');
+}
+
+function setDisp(el, dispo) {
+  S.selDispo = dispo;
+  document.querySelectorAll('.dispo-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ── POWER DIAL ─────────────────────────────────────────────────────────
+function toggleAD() {
+  S.adOn = !S.adOn;
+  gEl('ad-toggle').classList.toggle('on', S.adOn);
+  if (S.adOn) {
+    toast('Power Dial ON — advancing in '+S.adCountdown+'s','ok');
+    if (!S.callActive && !S.curContact) nextContact();
+  } else {
+    clearTimeout(S.adTimer);
+    gEl('ad-count').style.display='none';
+    toast('Power Dial OFF','info');
+  }
+}
+
+function scheduleNext() {
+  let cd = S.adCountdown;
+  gEl('ad-count').style.display='';
+  gEl('ad-count').textContent=cd;
+  const iv = setInterval(()=>{
+    cd--;
+    gEl('ad-count').textContent=cd;
+    if(cd<=0){
+      clearInterval(iv);
+      gEl('ad-count').style.display='none';
+      if(S.adOn) { nextContact(); startCall(); }
+    }
+  },1000);
+}
+
+// ── DISPOSITION ────────────────────────────────────────────────────────
+// (already handled in setDisp above)
+
+// ── STATS BAR ──────────────────────────────────────────────────────────
+function updateStatBar() {
+  if(gEl('stat-calls')) gEl('stat-calls').textContent = S.stats.calls;
+  if(gEl('stat-conn')) gEl('stat-conn').textContent = S.stats.conn;
+  const rate = S.stats.calls ? Math.round(S.stats.conn/S.stats.calls*100) : 0;
+  if(gEl('stat-rate')) gEl('stat-rate').textContent = rate+'%';
+}
+
+// ── CALLER ID ──────────────────────────────────────────────────────────
+function updateCIDDisplay() {
+  const el = gEl('cid-display');
+  if (!el) return;
+  if (S.cidPool.length) {
+    el.textContent = S.cidPool[S.cidIdx%S.cidPool.length];
+  } else if (S.twilioConfig.number) {
+    el.textContent = S.twilioConfig.number;
+  } else {
+    el.textContent = 'No number set';
+  }
+}
+
+function rotateCID() {
+  if (!S.cidPool.length) return;
+  if (S.cidStrategy==='round') S.cidIdx = (S.cidIdx+1)%S.cidPool.length;
+  else if (S.cidStrategy==='random') S.cidIdx = Math.floor(Math.random()*S.cidPool.length);
+  updateCIDDisplay();
+}
+
+function addCID() {
+  const num = (gEl('cid-new').value||'').trim();
+  if (!num) return;
+  S.cidPool.push(num);
+  gEl('cid-new').value='';
+  persist();
+  renderCIDChips();
+  updateCIDDisplay();
+}
+
+function removeCID(i) {
+  S.cidPool.splice(i,1);
+  if(S.cidIdx>=S.cidPool.length) S.cidIdx=0;
+  persist();
+  renderCIDChips();
+  updateCIDDisplay();
+}
+
+function renderCIDChips() {
+  const el = gEl('cid-chips');
+  if (!el) return;
+  el.innerHTML = S.cidPool.map((n,i)=>
+    `<div class="cid-chip">${n}<span class="cid-chip-x" onclick="removeCID(${i})">×</span></div>`
+  ).join('')||'<span style="font-size:11px;color:var(--t4);padding:4px;">No numbers added</span>';
+}
+
+// ── NOTES ──────────────────────────────────────────────────────────────
+function onNoteChange() { /* auto-save debounce could go here */ }
+function saveNote() {
+  if (!S.curContact) { toast('No contact selected','er'); return; }
+  const idx = S.contacts.findIndex(c=>c.id===S.curContact.id);
+  if (idx>-1) { S.contacts[idx].notes = gEl('note-ta').value; persist(); }
+  toast('Note saved','ok');
+}
+function stampNote() {
+  const ta = gEl('note-ta');
+  if (!ta) return;
+  const stamp = '['+new Date().toLocaleTimeString()+'] ';
+  ta.value += (ta.value?'\n':'')+stamp;
+  ta.focus(); ta.selectionStart=ta.selectionEnd=ta.value.length;
+}
+function clearNote() {
+  if (!confirm('Clear this note?')) return;
+  if(gEl('note-ta')) gEl('note-ta').value='';
+  if(S.curContact){ const i=S.contacts.findIndex(c=>c.id===S.curContact.id); if(i>-1){S.contacts[i].notes='';persist();}}
+}
+function insNote(text) {
+  const ta = gEl('note-ta');
+  if (!ta) return;
+  const pos = ta.selectionStart;
+  ta.value = ta.value.slice(0,pos)+text+ta.value.slice(pos);
+  ta.selectionStart=ta.selectionEnd=pos+text.length;
+  ta.focus();
+}
+
+// ── DETAIL ─────────────────────────────────────────────────────────────
+function saveDetail() {
+  if (!S.curContact) { toast('No contact selected','er'); return; }
+  const idx = S.contacts.findIndex(c=>c.id===S.curContact.id);
+  if (idx>-1) {
+    S.contacts[idx].email    = gEl('df-email').value;
+    S.contacts[idx].title    = gEl('df-title').value;
+    S.contacts[idx].linkedin = gEl('df-linkedin').value;
+    S.contacts[idx].industry = gEl('df-industry').value;
+    S.contacts[idx].source   = gEl('df-source').value;
+    S.contacts[idx].score    = parseInt(gEl('df-score').value)||0;
+    S.curContact = S.contacts[idx];
+    persist(); renderQ();
+    toast('Contact updated','ok');
+  }
+}
+
+// ── RIGHT PANEL TABS ───────────────────────────────────────────────────
+function swRpTab(tab, el) {
+  S.rpTab = tab;
+  document.querySelectorAll('.rpt').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.rp-pane').forEach(p=>p.classList.remove('on'));
+  if(el) el.classList.add('on');
+  const pane = gEl('rp-'+tab);
+  if(pane) pane.classList.add('on');
+  if(tab==='stats') renderRpStats();
+}
+
+function renderRpStats() {
+  const el = gEl('rp-stats-body');
+  if (!el) return;
+  if (!S.curContact) { el.innerHTML='<div class="ep"><div class="ep-i">📊</div><div class="ep-h">Select a contact</div></div>'; return; }
+  const c = S.curContact;
+  const hist = S.history.filter(h=>h.contactId===c.id);
+  const totalCalls = hist.length;
+  const totalDur = hist.reduce((a,h)=>a+(h.dur||0),0);
+  el.innerHTML = `
+    <div class="an-stats" style="grid-template-columns:1fr 1fr;">
+      <div class="an-stat"><div class="an-stat-n">${totalCalls}</div><div class="an-stat-l">Total Calls</div></div>
+      <div class="an-stat"><div class="an-stat-n">${fmtTime(totalDur)}</div><div class="an-stat-l">Total Talk</div></div>
+      <div class="an-stat"><div class="an-stat-n">${c.score||0}</div><div class="an-stat-l">Lead Score</div></div>
+      <div class="an-stat"><div class="an-stat-n">${c.status||'—'}</div><div class="an-stat-l">Status</div></div>
+    </div>
+    ${c.lastCall?`<div style="font-size:11px;color:var(--t4);">Last call: ${c.lastCall}</div>`:''}
+    ${c.lastOutcome?`<div style="font-size:11px;color:var(--t4);">Last outcome: ${c.lastOutcome}</div>`:''}
+  `;
+}
+
+// ── AI ─────────────────────────────────────────────────────────────────
+async function aiRun() {
+  const custom = (gEl('ai-custom').value||'').trim();
+  if (!custom && !gEl('ai-out').dataset.pending) return;
+  const prompt = custom || gEl('ai-out').dataset.pending || '';
+  gEl('ai-out').textContent = '⏳ Generating...';
+  const apiKey = S.aiKey || localStorage.getItem('velo_aikey_global') || '';
+  if (!apiKey) {
+    // Mock response
+    await new Promise(r=>setTimeout(r,800));
+    const mocks = {
+      objection: "Great objection handler:\n\n\"I totally understand the timing concern. Most of our best customers said the same thing before they saw how quickly we paid for ourselves — usually within 60 days. What if we did a 15-minute demo just to see if the numbers make sense for you?\"",
+      opener: "Cold opener that works:\n\n\"Hey [Name], you picked up — perfect. I'll be quick. I noticed [Company] is [growing/hiring/expanding] and I have one idea that's helped 3 similar companies cut their cost per close by 40%. Can I steal 2 minutes?\"",
+      email: "Subject: Quick idea for [Company]\n\nHi [Name],\n\nI'll keep this short — I noticed [Company] is [signal] and thought of one thing that might be relevant.\n\nWould a 10-minute call be worth it?\n\nBest,",
+      summary: "Call Summary Template:\n\n✅ Spoke with [Name] at [Company]\n📋 Key points discussed:\n  • [Point 1]\n  • [Point 2]\n🎯 Next steps: [Action]\n📅 Follow up: [Date]",
+      followup: "Follow-Up Script:\n\n\"Hi [Name], it's [Rep] from [Company]. I'm following up on our conversation about [Topic]. You mentioned [their concern] — I've been thinking about that and have a few ideas. Do you have 5 minutes this week?\""
+    };
+    gEl('ai-out').textContent = mocks[gEl('ai-out').dataset.pending] || '💡 Add your Anthropic API key in the field below to enable real AI responses. Otherwise here\'s a tip: always open with a pattern interrupt — say something unexpected in the first 3 seconds.';
+    return;
+  }
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:400,
+        messages:[{role:'user',content:`You are a world-class B2B sales coach. Be concise and actionable. ${prompt}${S.curContact?'\n\nContext: talking to '+S.curContact.name+' at '+(S.curContact.company||'unknown company'):''}`}]
+      })
+    });
+    const data = await res.json();
+    gEl('ai-out').textContent = data.content?.[0]?.text || 'No response';
+  } catch(e) {
+    gEl('ai-out').textContent = 'API error: '+e.message;
+  }
+}
+
+function aiAction(type) {
+  const prompts = {
+    objection:'Give me a specific, word-for-word objection handling script for the most common objections in B2B SaaS sales.',
+    opener:'Write me a cold call opener that has a high chance of getting past the first 10 seconds.',
+    email:'Write a short cold email that gets replies.',
+    summary:'Give me a call summary template I can fill in.',
+    followup:'Write a follow-up script for after a discovery call.'
+  };
+  gEl('ai-out').dataset.pending = type;
+  gEl('ai-out').textContent = 'Click "Go" to generate, or add your API key for real AI...';
+  aiRun();
+}
+
+function saveAIKey() {
+  const key = (gEl('ai-key-inp').value||'').trim();
+  S.aiKey = key;
+  localStorage.setItem('velo_aikey_global', key);
+  persist();
+  toast('AI key saved','ok');
+}
+
+// ── CONTACTS / LEADS ───────────────────────────────────────────────────
+function addContact() {
+  const name = (gEl('ac-name').value||'').trim();
+  const phone = (gEl('ac-phone').value||'').trim();
+  if (!name||!phone) { toast('Name and phone required','er'); return; }
+  const c = {
+    id:uid(), name, phone,
+    company:(gEl('ac-co').value||'').trim(),
+    title:(gEl('ac-title').value||'').trim(),
+    email:(gEl('ac-email').value||'').trim(),
+    industry:(gEl('ac-industry').value||'').trim(),
+    source:gEl('ac-source').value,
+    campaign:gEl('ac-camp').value,
+    notes:(gEl('ac-notes').value||'').trim(),
+    score:Math.floor(Math.random()*40)+60,
+    status:'pending',
+    added:new Date().toLocaleString()
+  };
+  S.contacts.unshift(c);
+  persist();
+  renderQ();
+  renderLeads();
+  closeM('m-add');
+  // Clear form
+  ['ac-name','ac-phone','ac-co','ac-title','ac-email','ac-notes'].forEach(id=>{if(gEl(id))gEl(id).value='';});
+  toast(name+' added to queue','ok');
+}
+
+function handleFile(input) {
+  const f = input.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = e => { if(gEl('imp-text')) gEl('imp-text').value=e.target.result; previewImport(); };
+  reader.readAsText(f);
+}
+
+function previewImport() {
+  const raw = (gEl('imp-text').value||'').trim();
+  if (!raw) { if(gEl('imp-preview')) gEl('imp-preview').style.display='none'; return; }
+  const lines = raw.split('\n').filter(l=>l.trim());
+  // Detect header row
+  let start = 0;
+  const first = lines[0].toLowerCase();
+  if (first.includes('name')||first.includes('phone')||first.includes('first')) start=1;
+  const data = lines.slice(start).map(l=>l.split(',').map(s=>s.replace(/^"|"$/g,'').trim()));
+  if(gEl('imp-count')) gEl('imp-count').textContent=data.length;
+  const prev = gEl('imp-prev-list');
+  if (prev) {
+    prev.innerHTML = data.slice(0,10).map(row=>`
+      <div style="display:flex;gap:12px;padding:6px 8px;border-bottom:1px solid var(--ln);font-size:11px;">
+        <span style="color:var(--t1);width:150px;overflow:hidden">${row[0]||'?'}</span>
+        <span style="color:var(--g2);font-family:var(--mono)">${row[1]||'?'}</span>
+        <span style="color:var(--t3)">${row[2]||''}</span>
+      </div>`).join('')+(data.length>10?`<div style="padding:8px;font-size:10px;color:var(--t4)">+${data.length-10} more...</div>`:'');
+  }
+  if(gEl('imp-preview')) gEl('imp-preview').style.display='';
+}
+
+function doImport() {
+  const raw = (gEl('imp-text').value||'').trim();
+  if (!raw) { toast('No data to import','er'); return; }
+  const lines = raw.split('\n').filter(l=>l.trim());
+  let start = 0;
+  const first = lines[0].toLowerCase();
+  if (first.includes('name')||first.includes('phone')||first.includes('first')) start=1;
+  const camp = gEl('imp-camp').value||'';
+  let added=0, skipped=0;
+  lines.slice(start).forEach(line=>{
+    const cols = line.split(',').map(s=>s.replace(/^"|"$/g,'').trim());
+    const name=cols[0], phone=cols[1];
+    if (!name||!phone) { skipped++; return; }
+    if (S.contacts.find(c=>c.phone===phone)) { skipped++; return; } // dedup
+    S.contacts.push({
+      id:uid(), name, phone,
+      company:cols[2]||'', email:cols[3]||'', title:cols[4]||'',
+      industry:cols[5]||'', source:cols[6]||'Imported', notes:cols[7]||'',
+      campaign:camp, score:Math.floor(Math.random()*40)+50,
+      status:'pending', added:new Date().toLocaleString()
+    });
+    added++;
+  });
+  persist();
+  renderQ(); renderLeads(); populateCampDropdowns();
+  closeM('m-import');
+  if(gEl('imp-text')) gEl('imp-text').value='';
+  if(gEl('imp-preview')) gEl('imp-preview').style.display='none';
+  toast(`Imported ${added} contacts${skipped?`, ${skipped} skipped (dupes/invalid)`:''}`,'ok');
+}
+
+function renderLeads() {
+  const tbody = gEl('leads-tbody');
+  if (!tbody) return;
+  const q = (gEl('leads-search').value||'').toLowerCase();
+  const sf = gEl('leads-filter').value;
+  const sc = gEl('leads-camp').value;
+  let data = S.contacts.filter(c=>{
+    const mq=!q||(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q)||(c.company||'').toLowerCase().includes(q);
+    const ms=!sf||c.status===sf;
+    const mc=!sc||c.campaign===sc;
+    return mq&&ms&&mc;
+  });
+  // Sort
+  const {col,dir} = S.leadSort;
+  data.sort((a,b)=>{
+    const va=a[col]||'',vb=b[col]||'';
+    return dir*(va<vb?-1:va>vb?1:0);
+  });
+  if (!data.length) {
+    tbody.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--t4)">No leads found</td></tr>`;
+    return;
+  }
+  const statusColors = {pending:'amber',connected:'green',noanswer:'red',voicemail:'blue',callback:'purple',done:'green'};
+  tbody.innerHTML = data.map(c=>`
+    <tr id="row-${c.id}" class="${c._chk?'checked':''}">
+      <td><input type="checkbox" ${c._chk?'checked':''} onchange="chkLead('${c.id}',this.checked)"></td>
+      <td><span style="font-weight:600;color:var(--t1)">${c.name}</span></td>
+      <td>${c.company||'—'}</td>
+      <td style="font-family:var(--mono);color:var(--g2)">${c.phone}</td>
+      <td><span class="tag ${statusColors[c.status]||'amber'}">${c.status||'pending'}</span></td>
+      <td>${c.score||'—'}</td>
+      <td>${c.campaign||'—'}</td>
+      <td style="display:flex;gap:6px;">
+        <button class="btn btn-g btn-sm" onclick="dialFromLeads('${c.id}')">📞</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteContact('${c.id}')">🗑</button>
+      </td>
+    </tr>`).join('');
+}
+
+function sortLeads(col) {
+  if (S.leadSort.col===col) S.leadSort.dir*=-1;
+  else { S.leadSort.col=col; S.leadSort.dir=1; }
+  renderLeads();
+}
+
+function chkLead(id,val) {
+  const c=S.contacts.find(x=>x.id===id); if(c) c._chk=val;
+}
+function toggleAll(chk) {
+  S.contacts.forEach(c=>c._chk=chk.checked);
+  renderLeads();
+}
+function bulkDelete() {
+  const sel = S.contacts.filter(c=>c._chk);
+  if(!sel.length){toast('None selected','er');return;}
+  if(!confirm(`Delete ${sel.length} contacts?`)) return;
+  S.contacts = S.contacts.filter(c=>!c._chk);
+  persist(); renderQ(); renderLeads();
+  toast(`${sel.length} deleted`,'ok');
+}
+
+function dialFromLeads(id) {
+  showPage('dialer',gEl('nav-dialer'));
+  selectContact(id);
+}
+
+function deleteContact(id) {
+  if(!confirm('Delete this contact?')) return;
+  S.contacts = S.contacts.filter(c=>c.id!==id);
+  persist(); renderQ(); renderLeads();
+  toast('Deleted','ok');
+}
+
+function exportCSV() {
+  const rows = [['Name','Phone','Company','Email','Title','Status','Score','Campaign','Notes']];
+  S.contacts.forEach(c=>rows.push([c.name,c.phone,c.company,c.email,c.title,c.status,c.score,c.campaign,c.notes]));
+  const csv = rows.map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='velo_leads_'+Date.now()+'.csv';
+  a.click();
+  toast('Exported '+S.contacts.length+' leads','ok');
+}
+
+// ── CAMPAIGNS ──────────────────────────────────────────────────────────
+function addCampaign() {
+  const name=(gEl('nc-name').value||'').trim();
+  if(!name){toast('Campaign name required','er');return;}
+  S.campaigns.push({
+    id:uid(),name,
+    desc:gEl('nc-desc').value||'',
+    goal:parseInt(gEl('nc-goal').value)||50,
+    priority:gEl('nc-pri').value,
+    active:true,calls:0,conn:0,
+    created:new Date().toLocaleString()
+  });
+  persist(); renderCamps(); populateCampDropdowns();
+  closeM('m-newcamp');
+  ['nc-name','nc-desc'].forEach(id=>{if(gEl(id))gEl(id).value='';});
+  toast(name+' created','ok');
+}
+
+function renderCamps() {
+  const grid=gEl('camps-grid');
+  if(!grid) return;
+  if(!S.campaigns.length){
+    grid.innerHTML='<div class="ep" style="grid-column:1/-1"><div class="ep-i">📋</div><div class="ep-h">No campaigns</div><div class="ep-s">Create a campaign to organize your leads.</div></div>';
+    return;
+  }
+  grid.innerHTML=S.campaigns.map((c,i)=>{
+    const leads=S.contacts.filter(x=>x.campaign===c.name).length;
+    const done=S.contacts.filter(x=>x.campaign===c.name&&['connected','done','noanswer','voicemail'].includes(x.status)).length;
+    const pct=leads?Math.round(done/leads*100):0;
+    return `<div class="camp-card ${c.active?'active':''}">
+      <div class="cc-hdr">
+        <div class="cc-name">${c.name}</div>
+        <span class="cc-status tag ${c.active?'green':'amber'}">${c.active?'Active':'Paused'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--t4);margin-bottom:8px;">${c.desc||'No description'}</div>
+      <div class="cc-prog"><div class="cc-prog-fill" style="width:${pct}%"></div></div>
+      <div class="cc-stats">
+        <div class="cc-stat-item"><div class="cc-stat-n">${leads}</div><div class="cc-stat-l">Leads</div></div>
+        <div class="cc-stat-item"><div class="cc-stat-n">${done}</div><div class="cc-stat-l">Dialed</div></div>
+        <div class="cc-stat-item"><div class="cc-stat-n">${pct}%</div><div class="cc-stat-l">Progress</div></div>
+        <div class="cc-stat-item"><div class="cc-stat-n">${c.goal}</div><div class="cc-stat-l">Daily Goal</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;">
+        <button class="btn btn-ghost btn-sm" onclick="toggleCamp(${i})">${c.active?'⏸ Pause':'▶ Activate'}</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--r1)" onclick="deleteCamp(${i})">🗑 Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCamp(i){ S.campaigns[i].active=!S.campaigns[i].active; persist(); renderCamps(); }
+function deleteCamp(i){
+  if(!confirm('Delete campaign "'+S.campaigns[i].name+'"?')) return;
+  S.campaigns.splice(i,1); persist(); renderCamps(); populateCampDropdowns();
+}
+
+// ── TEAM ───────────────────────────────────────────────────────────────
+function renderTeam() {
+  const grid=gEl('team-grid');
+  if(!grid) return;
+  if(!S.reps.length){
+    grid.innerHTML='<div class="ep" style="grid-column:1/-1"><div class="ep-i">👥</div><div class="ep-h">No reps</div><div class="ep-s">Add team members to monitor their performance.</div></div>';
+    return;
+  }
+  grid.innerHTML=S.reps.map((r,i)=>{
+    const col=avColor(r.name);
+    const rate=r.calls?Math.round(r.conn/r.calls*100):0;
+    return `<div class="rep-card">
+      <div class="rc-top">
+        <div class="rc-av" style="background:${col}18;color:${col}">${initials(r.name)}</div>
+        <div><div class="rc-name">${r.name}</div><div class="rc-role">${r.role}</div></div>
+        <div class="rc-status tag ${r.active?'green':'amber'}">${r.active?'Active':'Away'}</div>
+      </div>
+      <div class="rc-stats">
+        <div class="rc-stat"><div class="rc-stat-n">${r.calls||0}</div><div class="rc-stat-l">Calls</div></div>
+        <div class="rc-stat"><div class="rc-stat-n">${r.conn||0}</div><div class="rc-stat-l">Conn</div></div>
+        <div class="rc-stat"><div class="rc-stat-n">${rate}%</div><div class="rc-stat-l">Rate</div></div>
+      </div>
+      <div class="rc-acts">
+        <button class="btn btn-ghost btn-sm" onclick="monitorRep('${r.name}')">👁 Monitor</button>
+        <button class="btn btn-ghost btn-sm" onclick="removeRep(${i})" style="color:var(--r1)">Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addRep() {
+  const name=(gEl('rep-name').value||'').trim();
+  const username=(gEl('rep-user').value||'').trim();
+  const pass=gEl('rep-pass').value||'';
+  const role=gEl('rep-role').value;
+  const cids=(gEl('rep-cids').value||'').trim();
+  if(!name){toast('Name required','er');return;}
+  if(!username){toast('Username required','er');return;}
+  if(!pass||pass.length<6){toast('Password min 6 characters','er');return;}
+  const users=getUsers();
+  if(users.find(u=>u.username===username)){toast('Username taken','er');return;}
+  const newUser={id:uid(),name,username,password:btoa(pass),role,isAdmin:false};
+  users.push(newUser); saveUsers(users);
+  S.reps.push({id:newUser.id,name,role,cids,calls:0,conn:0,active:false});
+  persist(); renderTeam(); renderTeamChips();
+  closeM('m-addrep');
+  ['rep-name','rep-user','rep-pass','rep-cids'].forEach(id=>{if(gEl(id))gEl(id).value='';});
+  toast(name+' added — they can now log in','ok');
+}
+
+function removeRep(i){
+  if(!confirm('Remove '+S.reps[i].name+'?')) return;
+  S.reps.splice(i,1); persist(); renderTeam();
+}
+
+function monitorRep(name){
+  gEl('coach-msg').textContent='👁 Monitoring '+name+' — silent listen mode active';
+  gEl('coach-bar').classList.add('on');
+  closeM('m-barge');
+}
+function endCoach(){ gEl('coach-bar').classList.remove('on'); }
+
+// ── ANALYTICS ──────────────────────────────────────────────────────────
+function renderAnalytics() {
+  const el=gEl('an-body');
+  if(!el) return;
+  const total=S.contacts.length;
+  const conn=S.contacts.filter(c=>c.status==='connected').length;
+  const vm=S.contacts.filter(c=>c.status==='voicemail').length;
+  const na=S.contacts.filter(c=>c.status==='noanswer').length;
+  const cb=S.contacts.filter(c=>c.status==='callback').length;
+  const calls=S.stats.calls||0;
+  const rate=calls?Math.round(S.stats.conn/calls*100):0;
+  const avgDur=S.stats.conn?fmtTime(Math.round(S.stats.dur/(S.stats.conn||1))):'0:00';
+  el.innerHTML=`
+    <div class="an-stats">
+      <div class="an-stat"><div class="an-stat-n">${calls}</div><div class="an-stat-l">Total Calls</div><div class="an-stat-d">↑ Session</div></div>
+      <div class="an-stat"><div class="an-stat-n">${S.stats.conn||0}</div><div class="an-stat-l">Connected</div><div class="an-stat-d">${rate}% connect rate</div></div>
+      <div class="an-stat"><div class="an-stat-n">${vm}</div><div class="an-stat-l">Voicemails</div><div class="an-stat-d">VM drops</div></div>
+      <div class="an-stat"><div class="an-stat-n">${na}</div><div class="an-stat-l">No Answer</div></div>
+      <div class="an-stat"><div class="an-stat-n">${cb}</div><div class="an-stat-l">Callbacks</div><div class="an-stat-d">Scheduled</div></div>
+      <div class="an-stat"><div class="an-stat-n">${avgDur}</div><div class="an-stat-l">Avg Duration</div></div>
+      <div class="an-stat"><div class="an-stat-n">${total}</div><div class="an-stat-l">Total Leads</div></div>
+      <div class="an-stat"><div class="an-stat-n">${total?Math.round(conn/total*100):0}%</div><div class="an-stat-l">Contacted Rate</div></div>
+    </div>
+    <div class="chart-area">
+      <div class="chart-title">Call Outcome Distribution</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${[['Connected',conn,'green'],['No Answer',na,'red'],['Voicemail',vm,'blue'],['Callback',cb,'purple'],['Pending',S.contacts.filter(c=>c.status==='pending').length,'amber']].map(([l,n,c])=>`
+          <div style="flex:1;min-width:80px;padding:12px;border-radius:var(--r8);background:var(--raised);text-align:center;">
+            <div class="tag ${c}" style="font-size:14px;padding:0;background:none;font-weight:700;display:block;margin-bottom:4px;">${n}</div>
+            <div style="font-size:10px;color:var(--t4);">${l}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="chart-area">
+      <div class="chart-title">Recent Activity (last 20 calls)</div>
+      <div style="overflow-y:auto;max-height:200px;">
+        ${S.history.slice(-20).reverse().map(h=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:11px;">
+            <span style="color:var(--t1);font-weight:600;min-width:120px;">${h.contactName||'?'}</span>
+            <span class="tag ${h.outcome==='Connected'?'green':h.outcome==='Voicemail'?'blue':'amber'}" style="font-size:10px">${h.outcome||'—'}</span>
+            <span style="color:var(--t4);font-family:var(--mono)">${fmtTime(h.dur||0)}</span>
+            <span style="color:var(--t4);margin-left:auto">${h.date||''}</span>
+          </div>`).join('')||'<div style="color:var(--t4);padding:20px;text-align:center;">No calls yet</div>'}
+      </div>
+    </div>`;
+}
+
+function exportHistory() {
+  const rows=[['Contact','Outcome','Duration','Date','Notes']];
+  S.history.forEach(h=>rows.push([h.contactName,h.outcome,fmtTime(h.dur||0),h.date,h.notes]));
+  const csv=rows.map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='velo_history_'+Date.now()+'.csv';
+  a.click();
+}
+
+// ── SETTINGS ───────────────────────────────────────────────────────────
+function swSettings(tab, el) {
+  S.stTab = tab;
+  document.querySelectorAll('.st-nav-item').forEach(i=>i.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderSettings(tab);
+}
+
+function renderSettings(tab) {
+  const panel=gEl('st-panel');
+  if(!panel) return;
+  const templates = {
+    twilio:`
+      <div class="st-section">
+        <div class="st-section-title">📞 Twilio Integration</div>
+        <div class="st-section-desc">Connect your Twilio account to make real calls. Get your credentials at <a href="https://console.twilio.com" target="_blank" style="color:var(--b1)">console.twilio.com</a>. Cost: ~$15/mo for a few numbers + $0.013/min.</div>
+        <div class="twilio-note">
+          💡 <b>Quick start:</b><br>
+          1. Sign up at twilio.com (free trial available)<br>
+          2. Get your Account SID and Auth Token from the dashboard<br>
+          3. Buy a phone number (~$1.15/mo each)<br>
+          4. Add your credentials below and restart calling
+        </div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Account SID</label><input class="fi" id="tw-acct" value="${S.twilioConfig.acct}" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"></div>
+          <div class="fg"><label class="fl">Auth Token</label><input class="fi" id="tw-token" type="password" value="${S.twilioConfig.token}" placeholder="Your auth token"></div>
+        </div>
+        <div class="fg"><label class="fl">Default From Number</label><input class="fi" id="tw-num" value="${S.twilioConfig.number}" placeholder="+1 (555) 000-0000"></div>
+        <button class="btn btn-g" onclick="saveTwilio()">Save Twilio Config</button>
+      </div>`,
+    numbers:`
+      <div class="st-section">
+        <div class="st-section-title">📱 Caller ID Pool</div>
+        <div class="st-section-desc">Add multiple numbers to rotate for local presence dialing. Higher answer rates when you call from a local area code.</div>
+        <div class="fg"><label class="fl">Current Numbers</label><div class="chip-row" id="st-cid-chips"></div></div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">Add Number</label><input class="fi" id="st-cid-new" placeholder="+1 (555) 000-0000" type="tel"></div>
+          <div class="fg" style="display:flex;align-items:flex-end;"><button class="btn btn-g" style="width:100%" onclick="stAddCID()">Add</button></div>
+        </div>
+        <div class="fg"><label class="fl">Rotation Strategy</label>
+          <select class="fs" id="st-cid-strat" onchange="S.cidStrategy=this.value;persist()">
+            <option value="round" ${S.cidStrategy==='round'?'selected':''}>Round Robin</option>
+            <option value="random" ${S.cidStrategy==='random'?'selected':''}>Random</option>
+            <option value="area" ${S.cidStrategy==='area'?'selected':''}>Match Area Code</option>
+          </select>
+        </div>
+      </div>`,
+    ai:`
+      <div class="st-section">
+        <div class="st-section-title">🤖 AI Sales Assistant</div>
+        <div class="st-section-desc">Powered by Claude (Anthropic). Get real-time objection handling, scripts, and summaries. Add your API key below.</div>
+        <div class="ai-note">
+          🤖 <b>To enable AI:</b><br>
+          1. Sign up at <a href="https://console.anthropic.com" target="_blank" style="color:var(--p1)">console.anthropic.com</a><br>
+          2. Create an API key (pay-as-you-go, ~$0.003 per request)<br>
+          3. Paste it below — works immediately
+        </div>
+        <div class="fg"><label class="fl">Anthropic API Key</label><input class="fi" id="st-ai-key" type="password" value="${S.aiKey}" placeholder="sk-ant-api03-..."></div>
+        <button class="btn btn-g" onclick="saveAIKeySettings()">Save API Key</button>
+      </div>`,
+    compliance:`
+      <div class="st-section">
+        <div class="st-section-title">⚖️ Compliance Settings</div>
+        <div class="st-section-desc">Configure do-not-call lists and calling hour restrictions.</div>
+        <div class="fg">
+          <label class="fl">Calling Hours</label>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <input class="fi" id="comp-start" type="time" value="08:00" style="width:120px">
+            <span style="color:var(--t3)">to</span>
+            <input class="fi" id="comp-end" type="time" value="20:00" style="width:120px">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Do Not Call Numbers (one per line)</label>
+          <textarea class="fi" id="comp-dnc" rows="6" placeholder="+15551234567&#10;+15559876543"></textarea>
+        </div>
+        <button class="btn btn-g" onclick="toast('Compliance settings saved','ok')">Save</button>
+      </div>`,
+    automation:`
+      <div class="st-section">
+        <div class="st-section-title">⚡ Automation Rules</div>
+        <div class="st-section-desc">Auto-send SMS, emails, or voicemails based on call outcomes.</div>
+        <div style="font-size:12px;color:var(--t3);margin-bottom:12px;">Configure automation workflows: when a call gets a specific outcome, automatically trigger follow-up actions.</div>
+        ${[['No Answer','Auto-send follow-up SMS','off'],['Voicemail','Queue for email sequence','off'],['Connected','Log to CRM','off']].map(([trigger,action,state])=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--panel);border:1px solid var(--ln);border-radius:var(--r8);margin-bottom:8px;">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--t1)">${trigger}</div>
+              <div style="font-size:11px;color:var(--t3)">${action}</div>
+            </div>
+            <div class="ad-toggle" onclick="this.classList.toggle('on');toast('Rule updated','ok')"></div>
+          </div>`).join('')}
+      </div>`,
+    account:`
+      <div class="st-section">
+        <div class="st-section-title">👤 My Account</div>
+        <div class="fg"><label class="fl">Full Name</label><input class="fi" id="st-acct-name" value="${currentUser?currentUser.name:''}"></div>
+        <div class="fg"><label class="fl">Username</label><input class="fi" value="${currentUser?currentUser.username:''}" readonly style="opacity:.5"></div>
+        <div class="fg"><label class="fl">Role</label><input class="fi" value="${currentUser?currentUser.role:''}" readonly style="opacity:.5"></div>
+        <div class="sep"></div>
+        <div class="fg2">
+          <div class="fg"><label class="fl">New Password</label><input class="fi" id="st-pass" type="password" placeholder="Leave blank to keep"></div>
+          <div class="fg"><label class="fl">Confirm Password</label><input class="fi" id="st-conf" type="password" placeholder="Repeat"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-g" onclick="saveAcctSettings()">Save Changes</button>
+          <button class="btn btn-ghost" style="color:var(--r1)" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>`,
+    data:`
+      <div class="st-section">
+        <div class="st-section-title">💾 Data Management</div>
+        <div class="fg"><label class="fl">Export All Data</label>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="exportCSV()">↓ Export Contacts CSV</button>
+            <button class="btn btn-ghost" onclick="exportHistory()">↓ Export Call History</button>
+          </div>
+        </div>
+        <div class="fg"><label class="fl">Backup &amp; Restore</label>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="exportBackup()">↓ Full Backup</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('restore-file').click()">↑ Restore</button>
+            <input type="file" id="restore-file" accept=".json" style="display:none" onchange="importBackup(this)">
+          </div>
+        </div>
+        <div class="fg" style="margin-top:20px;">
+          <label class="fl" style="color:var(--r1)">Danger Zone</label>
+          <button class="btn btn-ghost" style="color:var(--r1);border-color:var(--r2)" onclick="clearAllData()">🗑 Clear All Data</button>
+        </div>
+      </div>`
+  };
+  panel.innerHTML = templates[tab] || templates.twilio;
+  // Re-render CID chips for numbers tab
+  if (tab==='numbers') {
+    const chips=gEl('st-cid-chips');
+    if(chips) chips.innerHTML=S.cidPool.map((n,i)=>
+      `<div class="cid-chip">${n}<span class="cid-chip-x" onclick="stRemoveCID(${i})">×</span></div>`
+    ).join('')||'<span style="font-size:11px;color:var(--t4);padding:4px;">None added</span>';
+  }
+}
+
+function saveTwilio() {
+  S.twilioConfig = {
+    acct:(gEl('tw-acct').value||'').trim(),
+    token:(gEl('tw-token').value||'').trim(),
+    number:(gEl('tw-num').value||'').trim()
+  };
+  persist(); updateCIDDisplay();
+  toast('Twilio config saved','ok');
+}
+
+function saveAIKeySettings() {
+  const key=(gEl('st-ai-key').value||'').trim();
+  S.aiKey=key; localStorage.setItem('velo_aikey_global',key); persist();
+  toast('AI key saved','ok');
+}
+
+function saveAcctSettings() {
+  const name=(gEl('st-acct-name').value||'').trim();
+  const pass=gEl('st-pass').value||'';
+  const conf=gEl('st-conf').value||'';
+  if(!name){toast('Name required','er');return;}
+  if(pass && pass!==conf){toast('Passwords do not match','er');return;}
+  currentUser.name=name;
+  if(pass) currentUser.password=btoa(pass);
+  const users=getUsers();
+  const idx=users.findIndex(u=>u.id===currentUser.id);
+  if(idx>-1) users[idx]=currentUser;
+  saveUsers(users);
+  if(gEl('u-name')) gEl('u-name').textContent=name;
+  toast('Account updated','ok');
+}
+
+function saveAcct() {
+  saveAcctSettings(); closeM('m-account');
+}
+
+function stAddCID() {
+  const num=(gEl('st-cid-new').value||'').trim();
+  if(!num) return;
+  S.cidPool.push(num); gEl('st-cid-new').value='';
+  persist(); renderSettings('numbers'); updateCIDDisplay();
+}
+function stRemoveCID(i) { S.cidPool.splice(i,1); persist(); renderSettings('numbers'); updateCIDDisplay(); }
+
+function exportBackup() {
+  const data=JSON.stringify({contacts:S.contacts,history:S.history,campaigns:S.campaigns,reps:S.reps,cidPool:S.cidPool,stats:S.stats});
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(data);
+  a.download='velo_backup_'+Date.now()+'.json';
+  a.click();
+}
+function importBackup(input) {
+  const f=input.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try {
+      const d=JSON.parse(e.target.result);
+      if(d.contacts) S.contacts=d.contacts;
+      if(d.history) S.history=d.history;
+      if(d.campaigns) S.campaigns=d.campaigns;
+      if(d.reps) S.reps=d.reps;
+      if(d.cidPool) S.cidPool=d.cidPool;
+      persist(); renderAll();
+      toast('Backup restored','ok');
+    } catch(err) { toast('Invalid backup file','er'); }
+  };
+  reader.readAsText(f);
+}
+function clearAllData() {
+  if(!confirm('This will permanently delete ALL contacts, history, and campaigns. Are you absolutely sure?')) return;
+  S.contacts=[]; S.history=[]; S.campaigns=[]; S.reps=[]; S.stats={calls:0,conn:0,vm:0,na:0,dur:0};
+  persist(); renderAll();
+  toast('All data cleared','ok');
+}
+
+// ── MODALS ─────────────────────────────────────────────────────────────
+function openM(id) {
+  const el=gEl(id);
+  if(!el) return;
+  el.classList.add('open');
+  // Pre-populate relevant fields
+  if(id==='m-cid') renderCIDChips();
+  if(id==='m-sms' && S.curContact) {
+    if(gEl('sms-to')) gEl('sms-to').value=S.curContact.phone||'';
+  }
+  if(id==='m-email' && S.curContact) {
+    if(gEl('em-to')) gEl('em-to').value=S.curContact.email||'';
+  }
+  if(id==='m-sched' && S.curContact) {
+    if(gEl('sched-name')) gEl('sched-name').value=S.curContact.name||'';
+    // Default to tomorrow
+    const tomorrow=new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    if(gEl('sched-date')) gEl('sched-date').value=tomorrow.toISOString().slice(0,10);
+  }
+  if(id==='m-xfer') {
+    const sel=gEl('xfer-rep');
+    if(sel) sel.innerHTML='<option value="">— Select Rep —</option>'+S.reps.map(r=>`<option>${r.name}</option>`).join('');
+  }
+  if(id==='m-barge') renderBargeList();
+  if(id==='m-account' && currentUser) {
+    if(gEl('acct-name')) gEl('acct-name').value=currentUser.name;
+    if(gEl('acct-user')) gEl('acct-user').value=currentUser.username;
+    if(gEl('acct-role')) gEl('acct-role').value=currentUser.role;
+  }
+  if(id==='m-add'||id==='m-import') populateCampDropdowns();
+}
+
+function closeM(id) {
+  const el=gEl(id); if(el) el.classList.remove('open');
+}
+
+// Close on overlay click
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('open');
+  }
+});
+// Close on Escape
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+});
+
+// ── MODAL ACTIONS ──────────────────────────────────────────────────────
+function dpKey(k) {
+  const d=gEl('dp-display'); if(!d) return;
+  d.value+=k;
+  // Play DTMF tone (simple beep)
+  try {
+    const ctx=new AudioContext();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    const freqs={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'*':[941,1209],'0':[941,1336],'#':[941,1477]};
+    const pair=freqs[k]||[800,1200];
+    osc.frequency.value=pair[0]; gain.gain.setValueAtTime(.08,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.1);
+    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+.1);
+    const osc2=ctx.createOscillator(); osc2.frequency.value=pair[1];
+    osc2.connect(gain); osc2.start(); osc2.stop(ctx.currentTime+.1);
+  } catch(e){}
+}
+function dpBk() { const d=gEl('dp-display'); if(d) d.value=d.value.slice(0,-1); }
+function dpDial() {
+  const num=(gEl('dp-display').value||'').trim();
+  if(!num){toast('Enter a number','er');return;}
+  closeM('m-dp');
+  // Create temp contact and dial
+  const c={id:uid(),name:num,phone:num,company:'Manual Dial',status:'pending',score:50,added:new Date().toLocaleString()};
+  S.contacts.unshift(c); persist(); renderQ(); selectContact(c.id); startCall();
+}
+
+function smsCount() {
+  const ta=gEl('sms-body'); if(!ta) return;
+  const len=ta.value.length;
+  if(gEl('sms-chars')) gEl('sms-chars').textContent=len;
+  if(gEl('sms-segs')) gEl('sms-segs').textContent=Math.ceil(len/160)||1;
+}
+
+function applyTpl(bodyId, bodyText, subjectId, subjectText) {
+  if(gEl(bodyId)) {
+    const contact=S.curContact;
+    let txt=bodyText.replace(/{name}/g,contact?contact.name.split(' ')[0]:'there')
+                    .replace(/{company}/g,contact?contact.company||'your company':'your company')
+                    .replace(/{product}/g,'Velo Dialer');
+    gEl(bodyId).value=txt;
+  }
+  if(subjectId && subjectText && gEl(subjectId)) {
+    const contact=S.curContact;
+    gEl(subjectId).value=subjectText.replace(/{name}/g,contact?contact.name.split(' ')[0]:'there')
+                                    .replace(/{company}/g,contact?contact.company||'your company':'your company');
+  }
+  smsCount();
+}
+
+function sendSMS() {
+  const body=(gEl('sms-body').value||'').trim();
+  if(!body){toast('Message required','er');return;}
+  if(!S.twilioConfig.acct) { toast('Configure Twilio to send real SMS — logged in demo mode','info'); }
+  if(S.curContact){const i=S.contacts.findIndex(c=>c.id===S.curContact.id);if(i>-1){S.contacts[i].lastSMS=new Date().toLocaleString();persist();}}
+  closeM('m-sms');
+  toast('SMS sent to '+gEl('sms-to').value,'ok');
+}
+
+function sendEmail() {
+  const subj=(gEl('em-subj').value||'').trim();
+  const body=(gEl('em-body').value||'').trim();
+  if(!body){toast('Email body required','er');return;}
+  closeM('m-email');
+  toast('Email queued: "'+subj+'"','ok');
+}
+
+function selVM(n) {
+  S.vmSel=n;
+  ['vm-1','vm-2','vm-3'].forEach((id,i)=>gEl(id).classList.toggle('sel',i+1===n));
+}
+
+function dropVM() {
+  if(!S.vmSel){toast('Select a voicemail first','er');return;}
+  closeM('m-vm');
+  toast('Voicemail #'+S.vmSel+' dropped — call ended','ok');
+  if(S.callActive) { setDisp(document.querySelector('.dispo-btn'),'Voicemail'); endCall(); }
+}
+
+function selXfer(mode) {
+  S.xferMode=mode;
+  ['warm','cold','whisper'].forEach(m=>{
+    const el=gEl('xfer-'+m); if(el) el.classList.toggle('sel',m===mode);
+  });
+  const descs={
+    warm:'🤝 <b>Warm Transfer:</b> You stay on the line and introduce the prospect to the new rep.',
+    cold:'❄️ <b>Cold Transfer:</b> You drop off immediately when the new rep picks up.',
+    whisper:'🔇 <b>Whisper Transfer:</b> You can coach the new rep without the prospect hearing.'
+  };
+  if(gEl('xfer-desc')) gEl('xfer-desc').innerHTML=descs[mode];
+}
+
+function doTransfer() {
+  const rep=gEl('xfer-rep').value||gEl('xfer-num').value;
+  if(!rep){toast('Select a rep or enter number','er');return;}
+  closeM('m-xfer');
+  toast('Transferring to '+rep+' ('+S.xferMode+')', 'ok');
+}
+
+function doSched() {
+  const date=gEl('sched-date').value, time=gEl('sched-time').value;
+  if(!date||!time){toast('Date and time required','er');return;}
+  if(S.curContact){
+    const idx=S.contacts.findIndex(c=>c.id===S.curContact.id);
+    if(idx>-1){S.contacts[idx].status='callback';S.contacts[idx].cbDate=date+' '+time;persist();renderQ();}
+  }
+  closeM('m-sched');
+  toast('Callback scheduled for '+date+' at '+time,'ok');
+}
+
+function renderBargeList() {
+  const el=gEl('barge-list'); if(!el) return;
+  if(!S.reps.length){el.innerHTML='<div class="ep"><div class="ep-s">No reps configured.</div></div>';return;}
+  el.innerHTML=S.reps.map(r=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--raised);border:1px solid var(--ln);border-radius:var(--r8);margin-bottom:8px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:${r.active?'var(--g2)':'var(--t4)'};flex-shrink:0"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--t1)">${r.name}</div><div style="font-size:11px;color:var(--t3)">${r.active?'On a call':'Idle'}</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="monitorRep('${r.name}')">👁</button>
+      <button class="btn btn-ghost btn-sm" onclick="whisperRep('${r.name}')">🔇</button>
+    </div>`).join('');
+}
+function whisperRep(name){ gEl('coach-msg').textContent='🔇 Whispering to '+name+' — prospect cannot hear you'; gEl('coach-bar').classList.add('on'); closeM('m-barge'); }
+
+function applyFilters() {
+  S.filters.camp=gEl('filt-camp').value||'';
+  S.filters.score=parseInt(gEl('filt-score').value)||0;
+  S.filters.industry=gEl('filt-industry').value||'';
+  closeM('m-filter'); renderQ();
+  toast('Filters applied','ok');
+}
+function clearFilters() {
+  S.filters={camp:'',score:0,industry:''};
+  if(gEl('filt-camp')) gEl('filt-camp').value='';
+  if(gEl('filt-score')) gEl('filt-score').value='';
+  if(gEl('filt-industry')) gEl('filt-industry').value='';
+  closeM('m-filter'); renderQ();
+  toast('Filters cleared','ok');
+}
+
+// ── HELPERS ────────────────────────────────────────────────────────────
+function populateCampDropdowns() {
+  const opts='<option value="">— None —</option>'+S.campaigns.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+  ['ac-camp','imp-camp','leads-camp','filt-camp'].forEach(id=>{if(gEl(id)) gEl(id).innerHTML=opts;});
+}
+
+function renderAll() {
+  renderQ();
+  updateStatBar();
+  updateCIDDisplay();
+  populateCampDropdowns();
+}
+
+// ── BOOT ───────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Show login, check for existing session
+  if (!checkSession()) {
+    gEl('login-screen').style.display = 'flex';
+    gEl('app').style.display = 'none';
+    renderTeamChips();
+    switchTab('signin'); // ensure sign-in tab is active
+  }
+  // Load demo data suggestion
+  if (!localStorage.getItem('velo_users')) {
+    // First ever visit — show setup tab
+    setTimeout(() => {
+      const users = getUsers();
+      if (!users.length) switchTab('setup');
+    }, 300);
+  }
+});
+</script>
+</body>
+</html>
